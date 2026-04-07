@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prediksi UTS RPL — 5 Paket Soal</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cr:#F5F0E8;--ww:#FAF8F3;--sd:#E8DCC8;--tp:#C4A882;
+  --bk:#8B6F47;--ub:#6B4F35;--es:#3D2B1F;--cl:#A0522D;
+  --tr:#C1683A;--sg:#7A8C6E;--ms:#5C6B4F;--gd:#D4A96A;
+  --tx:#2C1A0E;--tm:#5C3D20;--tl:#8B6F47;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--ww);color:var(--tx);font-family:'Source Serif 4',serif;font-size:15px;line-height:1.7;overflow-x:hidden;}
+
+/* ─── TOP NAV ─── */
+nav{background:var(--es);display:flex;align-items:stretch;justify-content:space-between;position:sticky;top:0;z-index:300;box-shadow:0 2px 24px rgba(61,43,31,.4);}
+.nav-brand{padding:0 24px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid rgba(196,168,130,.12);}
+.nav-brand h1{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--tp);line-height:1.2;}
+.nav-brand span{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:rgba(196,168,130,.45);letter-spacing:.15em;text-transform:uppercase;}
+.nav-right{display:flex;align-items:center;gap:0;}
+.ntab{padding:0 18px;height:56px;display:flex;align-items:center;border:none;background:transparent;font-family:'Source Serif 4',serif;font-size:.82rem;color:rgba(232,220,200,.5);cursor:pointer;transition:.2s;border-bottom:2px solid transparent;white-space:nowrap;}
+.ntab:hover{color:var(--tp);background:rgba(196,168,130,.06);}
+.ntab.active{color:var(--tr);border-bottom-color:var(--tr);background:rgba(193,104,58,.08);}
+.nbadge{background:var(--tr);color:white;font-family:'JetBrains Mono',monospace;font-size:.55rem;padding:2px 7px;border-radius:20px;margin-left:6px;letter-spacing:.06em;}
+
+/* ─── PAGE ─── */
+.page{display:none;}
+.page.active{display:block;animation:fadeUp .3s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── HERO ─── */
+.hero{background:linear-gradient(140deg,var(--es) 0%,#4A2E1A 55%,var(--ub) 100%);padding:56px 48px 76px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:-20%;right:-8%;width:380px;height:380px;background:radial-gradient(circle,rgba(193,104,58,.18) 0%,transparent 68%);pointer-events:none;}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:52px;background:var(--ww);clip-path:ellipse(55% 100% at 50% 100%);}
+.htag{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:var(--tr);letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px;}
+.htitle{font-family:'Playfair Display',serif;font-size:clamp(1.9rem,4vw,3.2rem);color:var(--cr);line-height:1.18;font-weight:900;margin-bottom:14px;}
+.htitle em{color:var(--tr);font-style:normal;}
+.hsub{font-size:.9rem;color:rgba(232,220,200,.68);max-width:500px;font-style:italic;margin-bottom:28px;line-height:1.75;}
+.hcards{display:flex;gap:12px;flex-wrap:wrap;}
+.hcard{background:rgba(255,255,255,.07);border:1px solid rgba(196,168,130,.22);border-radius:10px;padding:14px 18px;backdrop-filter:blur(4px);min-width:150px;}
+.hcard-top{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--tr);margin-bottom:4px;}
+.hcard-val{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--cr);line-height:1;}
+.hcard-sub{font-size:.72rem;color:rgba(232,220,200,.5);margin-top:2px;}
+
+/* ─── PAKET SELECTOR ─── */
+.paket-bar{background:var(--cr);border-bottom:1px solid var(--sd);padding:0 32px;display:flex;align-items:center;gap:0;overflow-x:auto;position:sticky;top:56px;z-index:200;}
+.ptab{padding:14px 20px;border:none;background:transparent;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--tl);cursor:pointer;transition:.2s;border-bottom:2px solid transparent;white-space:nowrap;letter-spacing:.04em;}
+.ptab:hover{color:var(--bk);}
+.ptab.active{color:var(--tr);border-bottom-color:var(--tr);font-weight:600;}
+.ptab-label{font-family:'Source Serif 4',serif;font-size:.8rem;display:block;color:inherit;}
+.paket-badge{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;font-size:.65rem;padding:3px 10px;border-radius:20px;border:1px solid;margin-left:auto;flex-shrink:0;align-self:center;}
+.pb-pg{background:rgba(193,104,58,.1);color:var(--tr);border-color:rgba(193,104,58,.25);}
+.pb-es{background:rgba(92,107,79,.12);color:var(--ms);border-color:rgba(92,107,79,.25);}
+
+/* ─── LAYOUT ─── */
+.wrap{max-width:920px;margin:0 auto;padding:40px 28px;}
+.sec-label{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tr);margin-bottom:8px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--es);margin-bottom:6px;}
+.sec-desc{font-size:.88rem;color:var(--tm);line-height:1.75;font-style:italic;margin-bottom:24px;max-width:620px;}
+.divider{height:1px;background:var(--sd);margin:36px 0;}
+
+/* ─── SCORE BAR ─── */
+.score-bar{display:flex;align-items:center;justify-content:space-between;background:var(--es);border-radius:10px;padding:14px 20px;margin-bottom:20px;flex-wrap:wrap;gap:10px;}
+.score-left{font-family:'Source Serif 4',serif;font-size:.88rem;color:rgba(232,220,200,.75);}
+.score-nums{font-family:'JetBrains Mono',monospace;font-size:1.2rem;color:var(--tr);}
+.score-nums span{color:rgba(232,220,200,.4);font-size:.85rem;}
+.btn-reset{background:transparent;border:1px solid rgba(196,168,130,.3);color:var(--tp);font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:6px 14px;border-radius:6px;cursor:pointer;transition:.2s;letter-spacing:.05em;}
+.btn-reset:hover{border-color:var(--tp);color:var(--cr);}
+
+/* ─── PG CARD ─── */
+.pg-list{display:flex;flex-direction:column;gap:12px;}
+.pgc{background:var(--cr);border:1px solid var(--sd);border-radius:10px;overflow:hidden;transition:.2s;}
+.pgc:hover{border-color:var(--tp);box-shadow:0 4px 18px rgba(61,43,31,.08);}
+.pgc-head{display:flex;align-items:flex-start;gap:14px;padding:16px 20px 14px;cursor:pointer;user-select:none;}
+.pgc-num{font-family:'JetBrains Mono',monospace;font-size:.6rem;color:var(--tr);letter-spacing:.15em;text-transform:uppercase;flex-shrink:0;margin-top:3px;min-width:52px;}
+.pgc-q{font-size:.92rem;color:var(--es);line-height:1.6;flex:1;}
+.pgc-arr{font-size:.7rem;color:var(--tp);transition:.3s;flex-shrink:0;margin-top:4px;}
+.pgc.open .pgc-arr{transform:rotate(180deg);color:var(--tr);}
+.pgc-body{display:none;padding:0 20px 16px;border-top:1px solid var(--sd);}
+.pgc.open .pgc-body{display:block;}
+.pg-tag{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.58rem;padding:2px 8px;border-radius:10px;letter-spacing:.07em;margin:10px 0 8px;}
+.t1{background:rgba(193,104,58,.12);color:var(--cl);}
+.t2{background:rgba(139,111,71,.12);color:var(--bk);}
+.t3{background:rgba(92,107,79,.14);color:var(--ms);}
+.t4{background:rgba(80,80,130,.1);color:#5050AA;}
+.t5{background:rgba(60,100,60,.12);color:#2A6A2A;}
+.t6{background:rgba(140,60,60,.1);color:#8A2A2A;}
+.opts{display:flex;flex-direction:column;gap:7px;margin:6px 0 10px;}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 14px;border-radius:7px;border:1.5px solid var(--sd);font-size:.87rem;cursor:pointer;transition:.2s;background:var(--ww);}
+.opt:hover:not(.lk){border-color:var(--tp);background:rgba(196,168,130,.07);}
+.opt.ok{border-color:var(--sg);background:rgba(122,140,110,.11);color:var(--ms);}
+.opt.ng{border-color:var(--cl);background:rgba(160,82,45,.07);color:var(--cl);}
+.opt.lk{pointer-events:none;}
+.ol{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--sd);display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:.6rem;flex-shrink:0;font-weight:600;transition:.2s;}
+.opt.ok .ol{background:var(--sg);border-color:var(--sg);color:#fff;}
+.opt.ng .ol{background:var(--cl);border-color:var(--cl);color:#fff;}
+.exp{font-size:.82rem;color:var(--tm);line-height:1.7;padding:10px 14px;background:rgba(232,220,200,.35);border-radius:6px;border-left:3px solid var(--tp);display:none;}
+.exp.show{display:block;}
+.exp strong{font-family:'JetBrains Mono',monospace;font-size:.59rem;text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:4px;}
+.exp.ok-exp{border-left-color:var(--sg);}
+.exp.ok-exp strong{color:var(--ms);}
+.exp.ng-exp{border-left-color:var(--cl);}
+.exp.ng-exp strong{color:var(--cl);}
+
+/* ─── ESSAY ─── */
+.essay-list{display:flex;flex-direction:column;gap:22px;}
+.esc{background:var(--cr);border:1px solid var(--sd);border-radius:14px;overflow:hidden;}
+.esc-head{display:flex;gap:16px;padding:22px 24px 16px;}
+.esc-num{background:var(--es);color:var(--cr);font-family:'Playfair Display',serif;font-size:1.3rem;width:42px;height:42px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:700;}
+.esc-meta{flex:1;}
+.esc-topic{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tr);margin-bottom:5px;display:flex;align-items:center;gap:8px;}
+.esc-q{font-family:'Playfair Display',serif;font-size:1.08rem;color:var(--es);line-height:1.45;}
+.esc-ctx{margin:0 24px 14px;padding:13px 17px;background:rgba(193,104,58,.07);border:1px solid rgba(193,104,58,.18);border-radius:8px;font-size:.84rem;color:var(--tx);line-height:1.68;}
+.ctx-lbl{font-family:'JetBrains Mono',monospace;font-size:.58rem;text-transform:uppercase;letter-spacing:.12em;color:var(--tr);margin-bottom:5px;}
+.esc-pts{padding:0 24px 22px;}
+.pts-lbl{font-family:'JetBrains Mono',monospace;font-size:.58rem;text-transform:uppercase;letter-spacing:.12em;color:var(--bk);margin-bottom:10px;}
+.pt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(232,220,200,.8);font-size:.84rem;color:var(--tx);line-height:1.55;}
+.pt:last-child{border-bottom:none;}
+.pt-n{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--tr);flex-shrink:0;width:18px;padding-top:2px;}
+.kunci{margin-top:14px;padding:14px 16px;background:var(--es);border-radius:8px;}
+.kunci-lbl{font-family:'JetBrains Mono',monospace;font-size:.58rem;text-transform:uppercase;letter-spacing:.12em;color:var(--tp);margin-bottom:8px;}
+.kp{display:flex;gap:8px;color:rgba(232,220,200,.82);font-size:.81rem;padding:3px 0;line-height:1.5;}
+.kp::before{content:'→';color:var(--tr);flex-shrink:0;}
+.chip{font-family:'JetBrains Mono',monospace;font-size:.6rem;background:rgba(193,104,58,.12);color:var(--tr);border:1px solid rgba(193,104,58,.25);padding:2px 9px;border-radius:10px;letter-spacing:.07em;}
+
+/* ─── HOME PAGE ─── */
+.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:24px 0;}
+.hg-card{background:var(--cr);border:1px solid var(--sd);border-radius:12px;padding:22px;cursor:pointer;transition:.28s;position:relative;overflow:hidden;}
+.hg-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--tp);transition:.2s;}
+.hg-card:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(61,43,31,.1);border-color:var(--tp);}
+.hg-card:hover::before{background:var(--tr);}
+.hg-pk{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--tr);margin-bottom:8px;}
+.hg-title{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--es);margin-bottom:8px;line-height:1.3;}
+.hg-desc{font-size:.82rem;color:var(--tm);line-height:1.55;}
+.hg-tags{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap;}
+.hg-tag{font-family:'JetBrains Mono',monospace;font-size:.58rem;padding:2px 8px;border-radius:10px;background:var(--sd);color:var(--bk);}
+
+/* ─── TIMER ─── */
+.timer{background:var(--es);border-radius:12px;padding:22px 26px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:28px;}
+.t-info h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--cr);margin-bottom:3px;}
+.t-info p{font-size:.8rem;color:rgba(232,220,200,.55);font-style:italic;}
+.t-disp{font-family:'JetBrains Mono',monospace;font-size:2.3rem;color:var(--tr);letter-spacing:.04em;}
+.t-ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.t-sel{padding:7px 11px;border-radius:6px;border:1px solid rgba(196,168,130,.25);background:rgba(255,255,255,.07);color:var(--tp);font-family:'JetBrains Mono',monospace;font-size:.7rem;}
+.btn-t{padding:7px 16px;border-radius:6px;border:none;font-family:'JetBrains Mono',monospace;font-size:.7rem;cursor:pointer;transition:.2s;letter-spacing:.04em;}
+.btn-go{background:var(--tr);color:#fff;}
+.btn-go:hover{background:var(--cl);}
+.btn-rst{background:transparent;color:var(--tp);border:1px solid rgba(196,168,130,.3);}
+.btn-rst:hover{border-color:var(--tp);}
+
+/* ─── TABLE ─── */
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin:12px 0;}
+.tbl th{background:var(--es);color:var(--tp);padding:10px 13px;text-align:left;font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;}
+.tbl td{padding:10px 13px;border-bottom:1px solid var(--sd);line-height:1.5;vertical-align:top;}
+.tbl tr:nth-child(even) td{background:rgba(232,220,200,.22);}
+.tbl tr:hover td{background:rgba(193,104,58,.05);}
+.pill{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.58rem;padding:2px 8px;border-radius:10px;}
+.p-h{background:rgba(193,104,58,.14);color:var(--cl);}
+.p-m{background:rgba(139,111,71,.14);color:var(--bk);}
+.p-l{background:rgba(92,107,79,.14);color:var(--ms);}
+
+/* ─── CALLOUT ─── */
+.ca{border-radius:9px;padding:14px 18px;margin:14px 0;border-left:3px solid;}
+.ca p{font-size:.85rem;line-height:1.7;}
+.ca-warn{background:#FBF0E8;border-color:var(--tr);}
+.ca-info{background:#F0ECE4;border-color:var(--bk);}
+.ca-lbl{font-family:'JetBrains Mono',monospace;font-size:.58rem;text-transform:uppercase;letter-spacing:.14em;margin-bottom:5px;}
+.ca-warn .ca-lbl{color:var(--tr);}
+.ca-info .ca-lbl{color:var(--bk);}
+
+@media(max-width:680px){
+  .hero{padding:36px 18px 60px;}
+  .wrap{padding:28px 16px;}
+  .paket-bar{padding:0 16px;}
+  .ptab{padding:12px 14px;}
+  .hcards{flex-direction:column;}
+  nav{flex-wrap:wrap;}
+  .nav-right{overflow-x:auto;width:100%;}
+}
+</style>
+</head>
+<body>
+
+<!-- ── TOP NAV ── -->
+<nav>
+  <div class="nav-brand">
+    <h1>RPL — Prediksi UTS</h1>
+    <span>// 5 paket · 100 PG · 20 Essay</span>
+  </div>
+  <div class="nav-right">
+    <button class="ntab active" onclick="goPage('home')">🏠 Home</button>
+    <button class="ntab" onclick="goPage('latihan')">📝 Latihan Soal</button>
+    <button class="ntab" onclick="goPage('cheatsheet')">📌 Cheat Sheet</button>
+    <button class="ntab" onclick="goPage('timer')">⏱ Timer</button>
+  </div>
+</nav>
+
+<!-- ════════════════ HOME ════════════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="htag">// Rekayasa Perangkat Lunak · Prediksi UTS</div>
+    <h1 class="htitle">5 Paket Soal<br><em>Prediksi UTS Lengkap</em></h1>
+    <p class="hsub">100 soal pilihan ganda + 20 soal essay studi kasus. Latih terus sampai kamu benar-benar siap!</p>
+    <div class="hcards">
+      <div class="hcard"><div class="hcard-top">Total Paket</div><div class="hcard-val">5</div><div class="hcard-sub">Paket berbeda</div></div>
+      <div class="hcard"><div class="hcard-top">Pilihan Ganda</div><div class="hcard-val">100</div><div class="hcard-sub">20 soal / paket</div></div>
+      <div class="hcard"><div class="hcard-top">Essay</div><div class="hcard-val">20</div><div class="hcard-sub">4 soal / paket</div></div>
+      <div class="hcard"><div class="hcard-top">Topik</div><div class="hcard-val">6</div><div class="hcard-sub">Semua bab</div></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="sec-label">Pilih Paket Latihan</div>
+    <h2 class="sec-title">5 Paket Soal Prediksi</h2>
+    <p class="sec-desc">Setiap paket memiliki 20 soal PG + 4 Essay dengan variasi soal yang berbeda-beda. Kerjakan semua untuk persiapan maksimal!</p>
+
+    <div class="home-grid">
+      <div class="hg-card" onclick="goLatihan(0)">
+        <div class="hg-pk">Paket A</div>
+        <div class="hg-title">Fondasi & Process Models</div>
+        <div class="hg-desc">Fokus pada definisi software, karakteristik, dan model-model proses klasik.</div>
+        <div class="hg-tags"><span class="hg-tag">Ch 1</span><span class="hg-tag">Ch 2</span><span class="hg-tag">Ch 3</span></div>
+      </div>
+      <div class="hg-card" onclick="goLatihan(1)">
+        <div class="hg-pk">Paket B</div>
+        <div class="hg-title">Agile & Requirements</div>
+        <div class="hg-desc">Fokus pada Agile Manifesto, XP, Scrum, dan elicitation requirements.</div>
+        <div class="hg-tags"><span class="hg-tag">Ch 3</span><span class="hg-tag">Ch 4</span></div>
+      </div>
+      <div class="hg-card" onclick="goLatihan(2)">
+        <div class="hg-pk">Paket C</div>
+        <div class="hg-title">UML & Modeling</div>
+        <div class="hg-desc">Class diagram, use case, sequence diagram, dan analisis kelas.</div>
+        <div class="hg-tags"><span class="hg-tag">Ch 4</span><span class="hg-tag">Ch 5</span></div>
+      </div>
+      <div class="hg-card" onclick="goLatihan(3)">
+        <div class="hg-pk">Paket D</div>
+        <div class="hg-title">Arsitektur & Integrasi</div>
+        <div class="hg-desc">Architectural design, patterns, dan integrasi konsep seluruh materi.</div>
+        <div class="hg-tags"><span class="hg-tag">Ch 5</span><span class="hg-tag">Ch 6</span></div>
+      </div>
+      <div class="hg-card" onclick="goLatihan(4)">
+        <div class="hg-pk">Paket E</div>
+        <div class="hg-title">Simulasi UTS — Campuran</div>
+        <div class="hg-desc">Campuran semua topik, paling mirip dengan format UTS sesungguhnya!</div>
+        <div class="hg-tags"><span class="hg-tag">All Chapters</span><span class="hg-tag">⭐ Rekomendasi</span></div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sec-label">Ketentuan Ujian</div>
+    <h2 class="sec-title">Info UTS Resmi</h2>
+    <table class="tbl" style="margin-top:16px;">
+      <thead><tr><th>Komponen</th><th>Detail</th><th>Waktu</th><th>Keterangan</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pilihan Ganda</strong></td><td>20 soal</td><td>20 menit</td><td>Di exam/sistem komputer</td></tr>
+        <tr><td><strong>Essay</strong></td><td>4 soal</td><td>100 menit</td><td>Tulis tangan di kertas ujian</td></tr>
+        <tr><td><strong>Sifat</strong></td><td colspan="2">Closed Book</td><td>Tidak boleh membuka catatan/buku</td></tr>
+        <tr><td><strong>Kecurangan</strong></td><td colspan="3">⚠️ Langsung mendapat nilai mutu <strong>E</strong> di transkrip</td></tr>
+      </tbody>
+    </table>
+
+    <div class="ca ca-warn" style="margin-top:16px;">
+      <div class="ca-lbl">⚠️ Disclaimer</div>
+      <p>Prediksi ini dibuat berdasarkan analisis materi slide kuliah. Tidak ada jaminan soal identik akan muncul. Gunakan untuk <strong>latihan dan pemahaman konsep</strong>, bukan sebagai satu-satunya bahan belajar.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ LATIHAN ════════════════ -->
+<div id="page-latihan" class="page">
+  <div class="paket-bar" id="paket-bar">
+    <button class="ptab active" onclick="switchPaket(0)">Paket A<span class="ptab-label">Fondasi & Process</span></button>
+    <button class="ptab" onclick="switchPaket(1)">Paket B<span class="ptab-label">Agile & Requirements</span></button>
+    <button class="ptab" onclick="switchPaket(2)">Paket C<span class="ptab-label">UML & Modeling</span></button>
+    <button class="ptab" onclick="switchPaket(3)">Paket D<span class="ptab-label">Arsitektur & Integrasi</span></button>
+    <button class="ptab" onclick="switchPaket(4)">Paket E ⭐<span class="ptab-label">Simulasi UTS</span></button>
+  </div>
+
+  <div class="wrap">
+    <!-- PG Section -->
+    <div class="sec-label">Pilihan Ganda · 20 Soal</div>
+    <h2 class="sec-title" id="pg-title">Paket A — Pilihan Ganda</h2>
+    <p class="sec-desc">Klik soal untuk membuka. Pilih jawaban → lihat hasil + penjelasan langsung.</p>
+
+    <div class="score-bar">
+      <div class="score-left">Skor kamu</div>
+      <div class="score-nums"><span id="sc-correct">0</span> benar <span>/ <span id="sc-total">0</span> dijawab</span></div>
+      <button class="btn-reset" onclick="resetCurrentPaket()">↺ Reset Paket Ini</button>
+    </div>
+
+    <div class="pg-list" id="pg-container"></div>
+
+    <div class="divider"></div>
+
+    <!-- Essay Section -->
+    <div class="sec-label">Essay · 4 Soal Studi Kasus</div>
+    <h2 class="sec-title" id="essay-title">Paket A — Essay</h2>
+    <p class="sec-desc">Essay berbentuk studi kasus. Pelajari kunci jawaban — poin-poin inilah yang harus ada dalam jawabanmu.</p>
+
+    <div class="ca ca-warn">
+      <div class="ca-lbl">⏱️ Tips Waktu Essay (100 menit)</div>
+      <p>Baca semua soal dulu <strong>(5 mnt)</strong> → Kerjakan soal termudah dulu → Alokasi ~22 menit/soal → Sisakan 5 menit untuk review. Tulis <strong>bernomor, terstruktur</strong>, dan mulai dengan definisi!</p>
+    </div>
+
+    <div class="essay-list" id="essay-container"></div>
+  </div>
+</div>
+
+<!-- ════════════════ CHEAT SHEET ════════════════ -->
+<div id="page-cheatsheet" class="page">
+  <div class="wrap">
+    <div class="sec-label">Hafalan Wajib · Closed Book</div>
+    <h2 class="sec-title">Cheat Sheet — Rangkuman Kilat</h2>
+    <p class="sec-desc">Ini semua yang harus kamu hafal karena ujian bersifat closed book. Pelajari sampai bisa nulis tanpa lihat!</p>
+
+    <div class="ca ca-warn" style="margin-bottom:24px;">
+      <div class="ca-lbl">🔴 HAFALKAN INI — Paling Sering Keluar</div>
+      <p><strong>5 Framework Activities:</strong> Communication → Planning → Modeling → Construction → Deployment<br>
+      <strong>4 Agile Values:</strong> Individuals & interactions | Working software | Customer collaboration | Responding to change<br>
+      <strong>3 Masalah Waterfall:</strong> (1) Rarely linear, (2) Hard to state all requirements, (3) Code released very late<br>
+      <strong>UML Access:</strong> + public | − private | # protected</p>
+    </div>
+
+    <table class="tbl">
+      <thead><tr><th>Konsep</th><th>Detail Wajib Hafal</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Def. Software (Pressman)</strong></td><td>(1) Instructions/programs + (2) Data structures + (3) Documentation</td></tr>
+        <tr><td><strong>Def. Software Engineering (IEEE)</strong></td><td>Application of systematic, disciplined, quantifiable approach to development, operation, and maintenance of software</td></tr>
+        <tr><td><strong>Karakteristik Software</strong></td><td>Dikembangkan bukan diproduksi · Tidak "wear" tapi "deteriorate" · Banyak custom-built · Kompleksitas tinggi</td></tr>
+        <tr><td><strong>5 Framework Activities</strong></td><td>Communication → Planning → Modeling (analysis+design) → Construction (code+test) → Deployment (delivery+support)</td></tr>
+        <tr><td><strong>4 Process Flows</strong></td><td>Linear · Iterative (ulang aktivitas) · Evolutionary (melingkar/circular) · Parallel (bersamaan)</td></tr>
+        <tr><td><strong>Waterfall</strong></td><td>Oldest paradigm · Sequential · Problems: rarely linear, hard to state all requirements explicitly, blocking states, code not released until very late</td></tr>
+        <tr><td><strong>Prototyping Model</strong></td><td>Quick communication → Quick plan → Modeling quick design → Construction prototype → Deployment & feedback → (repeat)</td></tr>
+        <tr><td><strong>Spiral (Boehm)</strong></td><td>Risk-driven · Iterative+systematic · 4 kuadran: Planning, Risk Analysis, Engineering, Evaluation · Cocok untuk large-scale</td></tr>
+        <tr><td><strong>Incremental Model</strong></td><td>Core product di increment pertama · Combines linear+parallel flows · Tiap increment menghasilkan deliverable fungsional</td></tr>
+        <tr><td><strong>V-Model</strong></td><td>Variasi Waterfall · Kiri=development, Kanan=testing · Requirements↔Acceptance | SysDesign↔SysTesting | Architecture↔IntegTest | Module↔UnitTest</td></tr>
+        <tr><td><strong>Concurrent Model</strong></td><td>Process network · Aktivitas berjalan simultan · State-based (inactive/under development/awaiting changes/done) · Applicable to all types</td></tr>
+        <tr><td><strong>Agile Manifesto</strong></td><td>Individuals & interactions OVER processes & tools · Working software OVER documentation · Customer collaboration OVER contract · Responding to change OVER plan</td></tr>
+        <tr><td><strong>XP (Kent Beck, 2004)</strong></td><td>OO approach · User stories → planning → design (CRC cards, spike solutions) → coding (pair programming) → testing (unit+acceptance)</td></tr>
+        <tr><td><strong>XP Practices</strong></td><td>Pair programming · TDD · Continuous integration · Refactoring · Simple design (KIS principle) · Spike solutions · Acceptance testing</td></tr>
+        <tr><td><strong>Scrum (Schwaber & Beedle)</strong></td><td>Sprint (short+stable) · Backlog · Daily standup 15 min · Demo to customer · Changes NOT in sprint, go to backlog</td></tr>
+        <tr><td><strong>DSDM</strong></td><td>9 guiding principles · Active user involvement · Empowered teams · Frequent delivery · Iterative & incremental</td></tr>
+        <tr><td><strong>Crystal</strong></td><td>Family of process models · Face-to-face communication · Reflection workshops</td></tr>
+        <tr><td><strong>Use Case</strong></td><td>Actor = orang/sistem eksternal · Menjawab: siapa actor, tujuan, preconditions, main tasks, extensions, variations</td></tr>
+        <tr><td><strong>Requirements Types</strong></td><td>Functional (APA yang dilakukan) · Non-functional (BAGAIMANA sistem berperilaku: performance, security, usability) · Domain · Constraints</td></tr>
+        <tr><td><strong>FAST Technique</strong></td><td>Facilitated Application Specification Technique · Meeting developer + customer · Fasilitator · Hasilkan: daftar fungsi, objek, constraints</td></tr>
+        <tr><td><strong>Validasi Requirements</strong></td><td>Verifiable · Consistent · Achievable · Unambiguous · Complete · Traceable</td></tr>
+        <tr><td><strong>Analysis Model Elements</strong></td><td>Scenario-based (use case) · Class-based (class diagram) · Behavioral (state diagram) · Flow-oriented (DFD)</td></tr>
+        <tr><td><strong>Identifying Analysis Classes</strong></td><td>Grammatical parse → underline nouns → check: retained info, needed services, multiple attributes, common attributes/operations</td></tr>
+        <tr><td><strong>UML Access Modifiers</strong></td><td>+ public · − private · # protected · ~ package/default</td></tr>
+        <tr><td><strong>Class Diagram Relations</strong></td><td>Association (—) · Aggregation (◇—) weak · Composition (◆—) strong · Inheritance/Generalization (—▷) · Realization (--▷)</td></tr>
+        <tr><td><strong>Sequence Diagram</strong></td><td>Lifeline (garis putus vertikal) · Activation bar (kotak saat aktif) · Solid arrow=call · Dashed arrow=return</td></tr>
+        <tr><td><strong>Architectural Considerations</strong></td><td>Economy · Visibility · Spacing (separation of concerns) · Symmetry · Emergence</td></tr>
+        <tr><td><strong>Architectural Complexity</strong></td><td>Sharing dependencies · Flow dependencies · Constrained dependencies</td></tr>
+        <tr><td><strong>Agile Cost of Change</strong></td><td>Conventional: cost increases non-linearly · Agile "flattens" curve via incremental delivery + continuous unit testing + pair programming</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ════════════════ TIMER ════════════════ -->
+<div id="page-timer" class="page">
+  <div class="wrap">
+    <div class="sec-label">Simulasi Waktu</div>
+    <h2 class="sec-title">Timer Latihan UTS</h2>
+    <p class="sec-desc">Latih manajemen waktu kamu. Gunakan sesuai sesi yang sedang dikerjakan.</p>
+
+    <div class="timer">
+      <div class="t-info">
+        <h3 id="t-label">Pilihan Ganda — 20 Menit</h3>
+        <p id="t-sub">Tekan Start untuk mulai</p>
+      </div>
+      <div class="t-disp" id="t-disp">20:00</div>
+      <div class="t-ctrl">
+        <select class="t-sel" id="t-sel" onchange="setT()">
+          <option value="1200">PG — 20 Menit</option>
+          <option value="6000">Essay — 100 Menit</option>
+          <option value="7200">Total — 120 Menit</option>
+          <option value="1320">PG + buffer — 22 Menit</option>
+          <option value="300">Review — 5 Menit</option>
+        </select>
+        <button class="btn-t btn-go" id="t-btn" onclick="toggleT()">▶ Start</button>
+        <button class="btn-t btn-rst" onclick="resetT()">↺ Reset</button>
+      </div>
+    </div>
+
+    <div class="ca ca-info">
+      <div class="ca-lbl">💡 Strategi Waktu PG (20 soal / 20 menit)</div>
+      <p>Rata-rata <strong>1 menit per soal</strong>. Soal susah? Tandai dan lanjut. Kerjakan yang yakin dulu. Kembali ke yang di-skip di akhir. Hindari lebih dari 90 detik di satu soal.</p>
+    </div>
+
+    <div class="ca ca-info">
+      <div class="ca-lbl">💡 Strategi Waktu Essay (4 soal / 100 menit)</div>
+      <p><strong>5 menit</strong> — Baca semua soal, tentukan urutan kerjakan<br>
+      <strong>25 menit × 2</strong> — Kerjakan 2 soal yang paling dikuasai<br>
+      <strong>20 menit × 2</strong> — Kerjakan 2 soal sisanya<br>
+      <strong>5 menit</strong> — Review & tambahkan poin yang terlewat</p>
+    </div>
+
+    <div class="divider"></div>
+    <div class="sec-label">Tips Closed Book</div>
+    <h2 class="sec-title">Strategi Ujian</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:20px;">
+      <div style="background:#FFF0EB;border:1px solid #E8A898;border-radius:10px;padding:18px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;color:#A0392A;margin-bottom:8px;">🚨 Wajib Hafal</div>
+        <div style="font-size:.84rem;color:#7A2A1A;line-height:1.65;">Hapal: 5 framework activities, 4 Agile values, 3 masalah Waterfall, simbol UML (+/−/#), akronim (XP, TDD, FAST, CRC, DSDM, PSP, TSP, KIS, OO)</div>
+      </div>
+      <div style="background:#EBF0E4;border:1px solid #A4BF94;border-radius:10px;padding:18px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;color:#3A6A1A;margin-bottom:8px;">✅ Teknik PG</div>
+        <div style="font-size:.84rem;color:#2A4A1A;line-height:1.65;">Perhatikan kata: <strong>"BUKAN"</strong>, <strong>"KECUALI"</strong>, <strong>"PALING TEPAT"</strong>. Eliminasi opsi yang jelas salah. Jika ragu, pilih yang paling familiar dengan materi.</div>
+      </div>
+      <div style="background:#EBEEf5;border:1px solid #9AA4C8;border-radius:10px;padding:18px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;color:#1A2A7A;margin-bottom:8px;">✍️ Teknik Essay</div>
+        <div style="font-size:.84rem;color:#1A2A6A;line-height:1.65;">Selalu awali dengan <strong>definisi</strong>. Gunakan <strong>poin bernomor</strong>. Untuk studi kasus: (1) identifikasi masalah → (2) hubungkan teori → (3) berikan solusi + justifikasi.</div>
+      </div>
+      <div style="background:#F5EED8;border:1px solid #C8B06A;border-radius:10px;padding:18px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;text-transform:uppercase;letter-spacing:.14em;color:#6A5010;margin-bottom:8px;">📚 Malam Sebelum</div>
+        <div style="font-size:.84rem;color:#5A4010;line-height:1.65;">Fokus pada Cheat Sheet. Review kunci essay dari paket E. Tidur cukup > belajar semalam suntuk. Siapkan alat tulis malam sebelumnya.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════ DATA SOAL ══════════
+
+const PAKETS = [
+
+// ──── PAKET A: Fondasi & Process Models ────
+{
+  name: 'Paket A — Fondasi & Process Models',
+  pg: [
+    { tag:'t1', lbl:'Ch 1 · Nature of Software', q:'Software Engineering didefinisikan oleh IEEE sebagai...', opts:['Ilmu yang mempelajari cara membuat program komputer','Penerapan pendekatan yang sistematis, terdisiplin, dan terukur terhadap pengembangan, operasi, dan pemeliharaan software','Sekumpulan metode dan tools untuk pemrograman','Proses manufaktur software skala besar'], ans:1, exp:'Definisi IEEE: SE adalah application of systematic, disciplined, quantifiable approach to development, operation, and maintenance of software. Ini menekankan aspek engineering yang terstruktur, bukan sekadar "membuat program".' },
+    { tag:'t1', lbl:'Ch 1 · Characteristics', q:'Pernyataan "software does not wear out" mengandung arti bahwa...', opts:['Software tidak pernah mengalami masalah teknis','Software tidak bisa rusak karena penggunaan fisik berulang-ulang, berbeda dengan hardware','Software selalu berfungsi dengan sempurna tanpa maintenance','Software lebih tahan lama dari hardware'], ans:1, exp:'Hardware aus karena komponen fisiknya mengalami degradasi (gesekan, panas). Software tidak punya komponen fisik sehingga tidak "wear" secara fisik. Namun software bisa mengalami "deterioration" — menurun kualitasnya karena lingkungan/requirements yang berubah.' },
+    { tag:'t1', lbl:'Ch 1 · Software Types', q:'Embedded software adalah...', opts:['Software yang berjalan di browser web','Software yang berada di dalam device/perangkat keras dan mengontrol produk atau sistem tersebut','Software yang dikembangkan secara in-house oleh perusahaan','Software yang memerlukan koneksi internet'], ans:1, exp:'Embedded software tertanam di dalam produk/sistem dan mengontrolnya. Contoh: software di microwave, mesin cuci, dashboard mobil, firmware kamera. Berbeda dengan application software yang berjalan di atas OS.' },
+    { tag:'t2', lbl:'Ch 2 · Process Models', q:'Apa tujuan utama dari software process?', opts:['Membuat developer bekerja lebih cepat','Menyediakan framework untuk aktivitas, actions, dan tasks yang dibutuhkan untuk membangun high-quality software','Mengurangi jumlah developer dalam tim','Menghilangkan kebutuhan dokumentasi'], ans:1, exp:'Software process adalah framework untuk activities, actions, dan tasks yang diperlukan untuk membangun high-quality software. Memberikan stabilitas, kontrol, dan organisasi pada aktivitas yang bisa menjadi kacau jika tidak dikontrol.' },
+    { tag:'t2', lbl:'Ch 2 · Process Flow', q:'Tim sedang mengembangkan dua komponen berbeda secara bersamaan — frontend dan backend. Ini contoh dari...', opts:['Linear process flow','Iterative process flow','Evolutionary process flow','Parallel process flow'], ans:3, exp:'Parallel process flow = satu atau lebih aktivitas dilakukan bersamaan dengan aktivitas lain. Contoh klasik: modeling satu aspek software dilakukan paralel dengan construction aspek lain (misalnya desain UI sambil backend di-code).' },
+    { tag:'t2', lbl:'Ch 2 · Waterfall', q:'Mengapa Waterfall disebut memiliki "blocking states"?', opts:['Karena developer sering terhalang bug yang susah diperbaiki','Karena satu fase tidak bisa dimulai sampai fase sebelumnya selesai sepenuhnya, sehingga anggota tim bisa menganggur menunggu','Karena manajer sering memblokir perubahan requirement','Karena testing tidak bisa dilakukan sampai coding selesai 100%'], ans:1, exp:'Blocking states terjadi karena Waterfall bersifat sequential — fase 2 tidak bisa dimulai sebelum fase 1 100% selesai. Ini menyebabkan anggota tim yang harusnya bekerja di fase berikutnya harus menunggu (blocked). Misalnya: tester menganggur menunggu programmer selesai.' },
+    { tag:'t2', lbl:'Ch 2 · Prototyping', q:'Kapan model Prototyping paling tepat digunakan?', opts:['Ketika requirements sudah sangat jelas dan tidak akan berubah','Ketika customer tidak bisa mendefinisikan requirements secara detail, atau developer tidak yakin dengan efisiensi algoritma','Ketika proyek sangat besar dan butuh manajemen risiko yang ketat','Ketika tim menggunakan pendekatan object-oriented'], ans:1, exp:'Prototyping tepat ketika: (1) customer punya tujuan umum tapi tidak bisa mendefinisikan requirements detail, atau (2) developer tidak yakin dengan efisiensi algoritma atau bentuk interaksi user-komputer. Prototype dibangun cepat, dievaluasi, lalu requirements diperhalus.' },
+    { tag:'t2', lbl:'Ch 2 · Incremental', q:'Perbedaan utama Incremental Model dengan Waterfall adalah...', opts:['Incremental tidak memerlukan planning','Incremental menghasilkan deliverable fungsional di setiap increment, bukan hanya di akhir proyek','Incremental lebih murah dari Waterfall','Incremental tidak memerlukan testing'], ans:1, exp:'Incremental = combines linear+parallel flows. Setiap increment menghasilkan produk kerja yang bisa digunakan/dievaluasi. First increment = core product. Waterfall baru menghasilkan produk final di akhir seluruh proses — customer tidak bisa melihat apa-apa sampai semuanya selesai.' },
+    { tag:'t2', lbl:'Ch 2 · Spiral', q:'Apa yang dimaksud "anchor point milestones" dalam Spiral Model?', opts:['Titik di mana proyek bisa dihentikan','Milestone untuk memastikan komitmen stakeholder terhadap solusi yang layak dan memuaskan','Target tanggal delivery yang tidak bisa diubah','Waktu di mana prototype diserahkan ke customer'], ans:1, exp:'Anchor point milestones dalam Spiral adalah checkpoints untuk memastikan semua stakeholder berkomitmen pada solusi yang feasible (bisa dikerjakan) dan satisfactory (memuaskan) sebelum lanjut ke iterasi berikutnya.' },
+    { tag:'t2', lbl:'Ch 2 · Process Patterns', q:'Process pattern tipe "Stage Pattern" mendefinisikan...', opts:['Masalah yang berkaitan dengan satu software engineering action','Urutan framework activities dalam suatu proses','Masalah yang berkaitan dengan satu framework activity, mencakup banyak task patterns','Pola yang digunakan untuk seluruh proses secara keseluruhan'], ans:2, exp:'3 tipe process pattern: (1) Stage pattern = masalah di level framework activity, mencakup banyak task patterns. (2) Task pattern = masalah di level satu software engineering action/task. (3) Phase pattern = urutan framework activities secara keseluruhan.' },
+    { tag:'t3', lbl:'Ch 3 · Agile Principles', q:'Agile Modeling (Scott Ambler) menyarankan prinsip "Travel Light", yang berarti...', opts:['Tim harus sering berpindah lokasi kerja','Jangan menyimpan terlalu banyak model — pertahankan hanya yang benar-benar memberikan nilai','Gunakan laptop ringan untuk bekerja','Minimalisasi jumlah developer dalam tim'], ans:1, exp:'Travel Light = keep only those models that will remain useful. Jangan buat model yang tidak memberikan nilai. Prinsip AM lain: Model with a purpose, Use multiple models, Content is more important than representation, Adapt locally.' },
+    { tag:'t3', lbl:'Ch 3 · DSDM', q:'DSDM (Dynamic Systems Development Method) dikembangkan oleh...', opts:['Kent Beck','Schwaber dan Beedle','DSDM Consortium','Cockburn dan Highsmith'], ans:2, exp:'DSDM dikembangkan dan dipromosikan oleh DSDM Consortium (www.dsdm.org). Crystal = Cockburn & Highsmith. XP = Kent Beck. Scrum = Schwaber & Beedle.' },
+    { tag:'t3', lbl:'Ch 3 · Crystal', q:'Crystal adalah...', opts:['Satu framework Agile yang kaku dan rigid','Keluarga (family) process models yang memungkinkan "maneuverability" berdasarkan karakteristik masalah','Nama lain dari Scrum','Metode khusus untuk proyek medis dan kritis'], ans:1, exp:'Crystal (Cockburn & Highsmith) adalah FAMILY of process models — bukan satu model tunggal. Dipilih berdasarkan ukuran tim dan criticality proyek. Menekankan face-to-face communication dan reflection workshops.' },
+    { tag:'t2', lbl:'Ch 2 · V-Model', q:'Mengapa V-Model cocok untuk sistem safety-critical seperti software penerbangan atau medis?', opts:['Karena V-Model paling cepat dikerjakan','Karena setiap fase development langsung dipasangkan dengan fase testing yang spesifik, memastikan setiap aspek terverifikasi','Karena V-Model paling murah biayanya','Karena V-Model menggunakan Agile principles'], ans:1, exp:'V-Model memastikan traceability antara development dan testing: setiap requirement punya acceptance test, setiap design punya integration test. Ini penting untuk sistem kritis di mana setiap komponen harus bisa diverifikasi terhadap spesifikasi aslinya.' },
+    { tag:'t2', lbl:'Ch 2 · Concurrent', q:'Concurrent Model berbeda dari model lain karena...', opts:['Tidak memerlukan dokumentasi','Mendefinisikan process network di mana setiap activity bisa ada dalam berbagai state secara bersamaan','Hanya digunakan untuk proyek kecil','Mengharuskan semua developer bekerja di satu ruangan yang sama'], ans:1, exp:'Concurrent model = process network. Setiap activity (communication, planning, dll.) bisa ada dalam berbagai state: inactive, under development, awaiting changes, done. Events di satu titik men-trigger transisi state. Memberikan gambaran akurat state proyek saat ini.' },
+    { tag:'t1', lbl:'Ch 1 · Product Line', q:'Software product line memiliki karakteristik bahwa...', opts:['Setiap produk dalam lini harus dibuat dari nol','Semua produk dalam lini berbagi common set of assets termasuk requirements, architecture, design patterns, dan reusable components','Produk yang berbeda tidak boleh memiliki fitur yang sama','Hanya satu produk yang bisa dikembangkan dalam satu waktu'], ans:1, exp:'Software product line = set of software-intensive systems yang berbagi common set of features untuk pasar tertentu. Berbagi: requirements, architecture, design patterns, reusable components, test cases. Memungkinkan banyak produk dikembangkan dengan memanfaatkan commonality.' },
+    { tag:'t2', lbl:'Ch 2 · PSP', q:'Dalam Personal Software Process (PSP), aktivitas "Postmortem" bertujuan untuk...', opts:['Mendokumentasikan kematian proyek yang gagal','Menganalisis metrics dan measures yang dikumpulkan untuk menentukan efektivitas proses dan memandu perbaikan','Melaporkan hasil akhir proyek ke manajer','Melakukan acceptance testing dengan customer'], ans:1, exp:'PSP Postmortem: menggunakan measures & metrics yang terkumpul (secara statistik) untuk menentukan efektivitas proses dan memberikan panduan untuk memodifikasi proses agar lebih efektif. Ini adalah evaluasi dan improvement cycle.' },
+    { tag:'t2', lbl:'Ch 2 · Models', q:'Model mana yang menggabungkan sifat iteratif prototyping dengan aspek yang controlled dan systematic dari Waterfall?', opts:['Incremental Model','V-Model','Spiral Model','Concurrent Model'], ans:2, exp:'Spiral Model oleh Barry Boehm menggabungkan: iterative nature of prototyping + controlled/systematic aspects of waterfall + risk-driven approach. Ia adalah "risk-driven process model generator" yang digunakan untuk multi-stakeholder concurrent engineering.' },
+    { tag:'t3', lbl:'Ch 3 · Agile', q:'Mengapa Agile disebut "software engineering lite" oleh sebagian pihak?', opts:['Karena Agile tidak menggunakan tools yang canggih','Karena aktivitas dasar (communication, planning, modeling, construction, deployment) tetap ada tapi diminimalkan hanya yang perlu, mendorong tim ke construction dan delivery lebih cepat','Karena Agile hanya cocok untuk proyek kecil dan sederhana','Karena Agile tidak memerlukan planning sama sekali'], ans:1, exp:'Agile disebut "lite" karena basic activities tetap ada tapi di-morph menjadi minimal task set. Fokus pada construction dan delivery lebih cepat. Work product utama = operational software increment. Namun ini bukan berarti Agile tanpa disiplin — justru memerlukan disiplin engineering yang kuat.' },
+    { tag:'t1', lbl:'Ch 1 · Software Myths', q:'Software yang "tidak aus" bukan berarti tidak perlu maintenance. Mengapa software tetap memerlukan maintenance?', opts:['Karena kode perlu dikompilasi ulang secara berkala','Karena lingkungan berubah (OS baru, hardware baru), requirements berubah, dan bug baru ditemukan seiring waktu','Karena developer sengaja membuat software tidak sempurna','Karena lisensi software harus diperbarui'], ans:1, exp:'Software maintenance diperlukan karena: (1) lingkungan berubah (OS update, hardware baru, regulasi baru), (2) requirements bisnis berubah, (3) bug yang tidak terdeteksi sebelumnya muncul, (4) fitur baru diperlukan. Ini yang menyebabkan "software deterioration" meski software tidak "wear out" secara fisik.' },
+  ],
+  essay: [
+    { num:'1', topic:'Process Models — Perbandingan & Pemilihan', chip:'25 poin',
+      ctx:'Sebuah perusahaan BUMN bernama "BankNusa" ingin membangun ulang sistem core banking mereka. Requirements sudah sangat jelas dan didokumentasikan dalam 500+ halaman spesifikasi yang telah disetujui seluruh direksi. Tidak ada toleransi untuk kegagalan karena sistem ini menangani dana nasabah senilai triliunan rupiah. Regulasi OJK juga mengharuskan setiap fitur dapat dibuktikan (verifiable) terhadap spesifikasi.',
+      pts:['Jelaskan mengapa Waterfall atau V-Model bisa menjadi pilihan yang tepat untuk proyek BankNusa. Kaitkan dengan karakteristik proyek yang disebutkan.','Jelaskan perbedaan antara Waterfall dan V-Model. Kapan V-Model lebih direkomendasikan daripada Waterfall?','Identifikasi minimal 3 risiko yang tetap ada meski menggunakan model yang kamu rekomendasikan.','Bagaimana tim dapat mengatasi risiko bahwa bug baru ditemukan di fase testing akhir?'],
+      kunci:['Waterfall/V-Model cocok: requirements sudah jelas+stabil (500 halaman spesifikasi), sistem kritis butuh dokumentasi lengkap, regulasi OJK mensyaratkan verifikasi formal, tim besar butuh milestone jelas','V-Model lebih baik dari Waterfall untuk kasus ini karena: setiap development phase langsung punya testing phase — requirements↔acceptance test, system design↔system testing. Memastikan setiap aspek terverifikasi vs spesifikasi. Waterfall testing hanya di akhir.','Risiko: (1) requirements mungkin ada ambiguitas meski sudah 500 hal, (2) teknologi bisa berubah selama development, (3) anggota tim bisa tidak tersedia, (4) jika ada perubahan regulasi OJK di tengah proyek','Mitigation: (1) formal review setiap fase sebelum lanjut, (2) automated regression testing, (3) bug tracking dan impact analysis yang ketat, (4) contingency time buffer di jadwal'] },
+    { num:'2', topic:'Process Models — Studi Kasus Pemilihan Model', chip:'25 poin',
+      ctx:'Startup "EdTech Nusantara" membangun platform e-learning. Mereka tidak yakin fitur apa yang akan disukai pelajar, budget terbatas, dan perlu segera mendapatkan feedback dari 100 pelajar beta tester mereka dalam 2 bulan.',
+      pts:['Mengapa model Prototyping cocok untuk EdTech Nusantara? Jelaskan langkah-langkah model ini.','Apa kelemahan utama model Prototyping? Bagaimana tim EdTech bisa mengatasinya?','Bandingkan: jika EdTech memilih Incremental Model, apa yang berbeda dengan Prototyping?','Jelaskan 4 jenis process flow (linear, iterative, evolutionary, parallel) dan berikan contoh penerapannya di EdTech.'],
+      kunci:['Prototyping cocok: requirements tidak jelas (tidak yakin fitur yang disukai), butuh feedback cepat dari beta tester. Langkah: communication → quick plan → modeling quick design → construct prototype → deployment & evaluation → iterate','Kelemahan Prototyping: (1) engineer bisa buat kompromi untuk kecepatan yang jadi "permanen", (2) customer bisa puas dengan prototype padahal sistem belum siap. Solusi: buat perjanjian bahwa prototype BUKAN produk final','Incremental: menghasilkan fungsional increment yang siap pakai (bukan hanya prototype). Core features di increment 1 (login+kursus dasar), tambah fitur di increment berikutnya. Lebih structured dari Prototyping.','Linear: semua 5 aktivitas berurutan. Iterative: beberapa aktivitas diulang. Evolutionary: melingkar, tiap siklus makin lengkap (cocok EdTech karena tidak pasti). Parallel: dua fitur dikembangkan bersamaan (frontend+backend)'] },
+    { num:'3', topic:'Software Characteristics & Engineering', chip:'25 poin',
+      ctx:'Perusahaan "AutoNusantara" mengembangkan software untuk sistem kontrol mobil self-driving. Mereka berdebat antara menggunakan tim internal yang membangun dari nol vs membeli software yang sudah jadi (off-the-shelf).',
+      pts:['Jelaskan 3 karakteristik unik software yang membedakannya dari produk hardware.','Apa yang dimaksud dengan "software deterioration"? Berikan contoh nyata dalam konteks software self-driving.','Diskusikan pro dan kontra antara custom-built software vs software product line untuk kasus AutoNusantara.','Jelaskan apa itu Software Engineering dan mengapa diperlukan pendekatan "engineering" dalam membangun software kompleks seperti self-driving.'],
+      kunci:['3 karakteristik: (1) dikembangkan/direkayasa bukan diproduksi mesin, (2) tidak wear out secara fisik tapi deteriorate, (3) banyak yang custom-built (meski bergerak ke component-based)','Software deterioration: penurunan kualitas karena lingkungan berubah, bukan keausan fisik. Contoh self-driving: regulasi lalu lintas baru, update peta, perilaku pengemudi yang berubah → butuh adaptasi terus','Custom-built pro: bisa sesuai kebutuhan spesifik self-driving. Cons: mahal, butuh waktu lama. Product line: hemat biaya dan waktu tapi mungkin tidak sepenuhnya fit. Untuk safety-critical seperti self-driving, custom lebih disarankan.','IEEE def: systematic, disciplined, quantifiable approach. Perlu engineering karena: self-driving mempengaruhi nyawa orang, kompleksitas sangat tinggi, butuh reliability tinggi → tidak bisa dikerjakan secara ad-hoc/trial-error'] },
+    { num:'4', topic:'Umbrella Activities & Framework', chip:'25 poin',
+      ctx:'Tim developer "AppKami" menggunakan Waterfall untuk membangun aplikasi kasir. Di tengah fase Construction, mereka menemukan bahwa modul inventory yang sudah dikembangkan tidak sesuai dengan requirement awal akibat miscommunication.',
+      pts:['Sebutkan dan jelaskan 5 framework activities dalam generic software engineering process.','Apa yang dimaksud dengan "umbrella activities"? Sebutkan minimal 4 contoh dan jelaskan mengapa mereka diterapkan sepanjang proses.','Analisis kasus AppKami: umbrella activity mana yang gagal dilakukan dengan baik sehingga menyebabkan masalah ini? Jelaskan bagaimana seharusnya dilakukan.','Jika kamu menjadi project manager AppKami, apa langkah-langkah konkret yang akan kamu ambil untuk mencegah masalah serupa di masa depan?'],
+      kunci:['5 framework activities: (1) Communication (project initiation, requirement gathering), (2) Planning (estimating, scheduling, tracking), (3) Modeling (analysis + design), (4) Construction (code generation + testing), (5) Deployment (delivery, support, feedback)','Umbrella activities: risk management, quality assurance, configuration management, technical reviews, project tracking & control, measurement, software reuse management. Diterapkan SEPANJANG proses karena dibutuhkan di setiap fase.','Yang gagal: (1) Technical Reviews — seharusnya review setiap milestone/fase, (2) Quality Assurance — pastikan deliverable memenuhi standar, (3) Communication/requirement gathering yang kurang mendalam di awal','Langkah: (1) Formal requirement review dengan sign-off customer, (2) Jadwalkan technical review setiap akhir fase, (3) Buat traceability matrix requirement→implementasi, (4) Terapkan configuration management untuk requirement changes'] },
+  ]
+},
+
+// ──── PAKET B: Agile & Requirements ────
+{
+  name: 'Paket B — Agile & Requirements',
+  pg: [
+    { tag:'t3', lbl:'Ch 3 · Agile', q:'Siapakah yang mendeklarasikan Agile Manifesto dan pada tahun berapa?', opts:['Linus Torvalds, 1991','17 software developers, Februari 2001','Bill Gates, 1995','Kent Beck, 1998'], ans:1, exp:'Agile Manifesto dideklarasikan pada Februari 2001 oleh 17 software developers yang berkumpul di Utah, USA. Mereka mencakup tokoh seperti Kent Beck (XP), Ken Schwaber (Scrum), Alistair Cockburn (Crystal), dll.' },
+    { tag:'t3', lbl:'Ch 3 · XP Planning', q:'Dalam XP, jika sebuah user story diperkirakan membutuhkan lebih dari 3 minggu untuk diimplementasi, apa yang seharusnya terjadi?', opts:['Story tersebut otomatis dihapus dari backlog','Customer diminta untuk memecah story menjadi story-story yang lebih kecil','Developer harus lembur untuk menyelesaikannya dalam 3 minggu','Story tersebut dipindah ke iterasi berikutnya tanpa modifikasi'], ans:1, exp:'Dalam XP planning: jika story diestimasi lebih dari 3 development weeks, customer diminta memecahnya menjadi story yang lebih kecil dan lebih spesifik. Ini memastikan setiap story bisa didelivery dalam satu iterasi pendek.' },
+    { tag:'t3', lbl:'Ch 3 · XP Design', q:'Apa itu "spike solution" dalam XP?', opts:['Solusi darurat ketika project hampir deadline','Design prototype yang dibangun untuk mengevaluasi bagian desain yang sulit dan berisiko','Kode yang ditulis sangat cepat tanpa testing','Pertemuan impromptu untuk memecahkan masalah desain'], ans:1, exp:'Spike solution dalam XP: design prototype yang dibuat khusus untuk mengevaluasi/mengeksplorasi solusi untuk design problem yang sulit. Tujuannya adalah mengurangi risiko desain sebelum implementasi penuh. Dibuang setelah evaluasi.' },
+    { tag:'t3', lbl:'Ch 3 · XP Coding', q:'Dalam XP, "acceptance test" didefinisikan dan dieksekusi oleh...', opts:['Developer dan QA engineer','Customer, untuk menilai fungsionalitas yang visible bagi customer','Scrum Master atau Product Owner','Manajer proyek'], ans:1, exp:'Acceptance test dalam XP didefinisikan DAN dieksekusi oleh customer. Ini memastikan bahwa software benar-benar memenuhi kebutuhan customer, bukan hanya memenuhi interpretasi developer.' },
+    { tag:'t3', lbl:'Ch 3 · Scrum', q:'Apa itu "project velocity" dalam konteks XP dan Scrum?', opts:['Kecepatan internet yang digunakan tim untuk collaboration','Jumlah user stories yang berhasil diimplementasikan selama satu release/sprint, digunakan untuk memprediksi delivery berikutnya','Waktu rata-rata untuk menyelesaikan satu bug fix','Jumlah jam kerja per developer per minggu'], ans:1, exp:'Project velocity (XP) = jumlah stories yang diimplementasikan dalam release pertama. Digunakan sebagai baseline untuk membantu mendefinisikan tanggal delivery release-release berikutnya. Semakin akurat veloci, semakin akurat estimasi jadwal.' },
+    { tag:'t3', lbl:'Ch 3 · Scrum Features', q:'Mengapa dalam Scrum, daily standup meeting dilakukan dalam waktu sangat singkat (15 menit) dan kadang tanpa kursi?', opts:['Untuk menghemat biaya furniture','Untuk memastikan meeting tetap fokus, efisien, dan tidak melenceng — hanya membahas 3 hal: progress, obstacles, dan rencana hari ini','Karena Scrum Guide mewajibkan meeting berdiri','Untuk membangun team spirit dan kebersamaan'], ans:1, exp:'Daily standup dirancang sangat singkat (15 menit, sering berdiri) untuk menjaga fokus pada 3 pertanyaan: (1) Apa yang kamu lakukan sejak meeting terakhir? (2) Apa obstacles yang dihadapi? (3) Apa yang akan kamu lakukan sampai meeting berikutnya? Bukan problem-solving session.' },
+    { tag:'t3', lbl:'Ch 3 · Agile Cost', q:'Wisdom konvensional menyatakan biaya perubahan meningkat non-linear seiring kemajuan proyek. Agile mencoba mengatasinya dengan cara...', opts:['Menolak semua perubahan setelah proyek dimulai','Menggabungkan incremental delivery dengan continuous unit testing dan pair programming','Menambah lebih banyak developer ketika ada perubahan','Membuat kontrak yang sangat ketat dengan customer'], ans:1, exp:'Agile "meratakan" cost of change curve dengan: (1) incremental delivery — deliver fungsionalitas kecil terus-menerus, (2) continuous unit testing — tangkap regression segera, (3) pair programming — kualitas kode lebih tinggi sejak awal. Perubahan bisa diakomodasi tanpa dampak besar.' },
+    { tag:'t3', lbl:'Ch 3 · Agile Process', q:'Pernyataan berikut yang BENAR tentang Agile adalah...', opts:['Agile menghilangkan semua proses dan dokumentasi','Agile adalah alternatif yang reasonable untuk conventional SE untuk kelas proyek tertentu, yang telah terbukti menghasilkan sistem sukses dengan cepat','Agile hanya cocok untuk proyek startup, tidak untuk enterprise','Agile selalu lebih baik dari Waterfall dalam semua situasi'], ans:1, exp:'Agile represents a reasonable alternative to conventional SE for certain classes of software projects. Telah terbukti (demonstrated) deliver successful systems quickly. Tidak cocok untuk semua proyek — sistem dengan requirement sangat kritis/ketat mungkin perlu pendekatan lebih formal.' },
+    { tag:'t4', lbl:'Ch 4 · Requirements', q:'Requirements analysis memungkinkan software engineer untuk...', opts:['Langsung memulai coding tanpa dokumentasi','Elaborate on basic requirements dan membangun models yang menggambarkan skenario user, aktivitas fungsional, kelas dan relasi masalah, perilaku sistem, dan aliran data','Menghapus requirements yang dianggap tidak feasible','Menggantikan kebutuhan untuk berbicara dengan customer'], ans:1, exp:'Requirements analysis: (1) specifies software\'s operational characteristics, (2) indicates software\'s interface with other system elements, (3) establishes constraints. Memungkinkan engineer untuk elaborate basic requirements dan membangun models (use case, class, state, DFD).' },
+    { tag:'t4', lbl:'Ch 4 · Elicitation', q:'Manakah yang BUKAN termasuk teknik requirements elicitation?', opts:['Interview dengan stakeholder','FAST meetings','Prototyping mockup UI','Unit testing kode yang sudah ditulis'], ans:3, exp:'Unit testing adalah aktivitas construction/testing, bukan elicitation. Teknik elicitation: interviews, FAST meetings, prototyping, observasi, kuesioner, JAD (Joint Application Development), use case workshops, dll. Semuanya bertujuan menemukan dan mendefinisikan requirements.' },
+    { tag:'t4', lbl:'Ch 4 · Use Case', q:'Pertanyaan "What extensions might be considered as the story is described?" dalam use case berkaitan dengan...', opts:['Cara mengextend use case diagram','Skenario alternatif atau exceptional yang mungkin terjadi dalam use case','Cara menambahkan aktor baru ke sistem','Dokumentasi teknis yang perlu dibuat'], ans:1, exp:'Use case menjawab banyak pertanyaan tentang interaksi, termasuk: what extensions might be considered = skenario alternatif atau exception paths yang terjadi selain alur normal. Ini yang kemudian dimodelkan sebagai "extend" relationship atau alternate flow dalam use case.' },
+    { tag:'t4', lbl:'Ch 4 · Analysis Model', q:'Elemen "behavioral" dalam analysis model digambarkan menggunakan...', opts:['Data flow diagram','State diagram','Class diagram','Use case diagram'], ans:1, exp:'Elemen analysis model: (1) Scenario-based = use case (functional narrative), (2) Class-based = class diagram (implied by scenarios), (3) Behavioral = STATE DIAGRAM, (4) Flow-oriented = data flow diagram. State diagram menggambarkan bagaimana sistem berubah state sebagai respons terhadap events.' },
+    { tag:'t4', lbl:'Ch 4 · Validating', q:'Requirement "Sistem harus cepat" adalah contoh requirement yang TIDAK valid karena...', opts:['Terlalu panjang','Tidak ambiguous — setiap orang punya definisi "cepat" berbeda, sehingga tidak verifiable','Terlalu mahal untuk diimplementasi','Tidak relevan dengan sistem'], ans:1, exp:'"Sistem harus cepat" tidak memenuhi kriteria verifiable (tidak bisa diuji secara objektif) dan unambiguous (setiap orang punya interpretasi berbeda). Requirement yang baik: "Halaman utama harus dimuat dalam < 2 detik pada koneksi 4G". Ini spesifik, measurable, dan verifiable.' },
+    { tag:'t4', lbl:'Ch 4 · FAST', q:'Dalam FAST meeting, siapakah yang berperan sebagai "facilitator"?', opts:['Selalu harus seorang software engineer senior','Selalu harus seorang customer/user','Bisa berupa customer, developer, atau pihak luar (outsider) yang memandu jalannya meeting','Selalu manajer proyek'], ans:2, exp:'Fasilitator FAST bisa berupa customer, developer, atau outsider. Yang penting: ia memimpin meeting, memastikan agenda diikuti, dan mencegah satu pihak mendominasi diskusi. Tidak harus seorang teknis.' },
+    { tag:'t4', lbl:'Ch 4 · Requirements Types', q:'"Sistem harus mengikuti aturan perpajakan PPN 11% sesuai regulasi DJP" adalah contoh dari...', opts:['Functional requirement','Non-functional requirement','Domain requirement','Constraint'], ans:2, exp:'Domain requirement berasal dari domain aplikasi tertentu (dalam hal ini, domain perpajakan Indonesia). Berbeda dari functional (APA yang dilakukan) dan non-functional (BAGAIMANA berperilaku). Domain requirements sering mencerminkan aturan bisnis, hukum, atau regulasi industri spesifik.' },
+    { tag:'t4', lbl:'Ch 4 · Class Identification', q:'Dalam grammatical parse untuk mengidentifikasi analysis classes, kita menggarisbawahi...', opts:['Kata kerja (verbs) untuk menemukan operasi','Kata benda (nouns) dan frasa kata benda untuk menemukan kandidat class','Kata sifat (adjectives) untuk menemukan atribut','Kata keterangan (adverbs) untuk menemukan constraints'], ans:1, exp:'Grammatical parse (Abbott, 1983): underline setiap noun atau noun phrase dalam use case/scenario. Noun = kandidat class atau atribut. Verb = kandidat operation/method. Adjective = kandidat atribut. Kemudian filter: mana yang truly relevant sebagai class?' },
+    { tag:'t3', lbl:'Ch 3 · XP Debate', q:'Salah satu kritik terhadap XP adalah "lack of formal design". Pendukung XP merespons dengan argumen bahwa...', opts:['Desain formal tidak penting sama sekali','Sifat incremental XP membatasi kompleksitas karena simplicity adalah core value, sehingga formal architecture tidak selalu diperlukan','XP menggunakan formal design yang lebih canggih dari model lain','XP menggunakan AI untuk menggantikan desain manual'], ans:1, exp:'Debat XP: Critics: complex systems memerlukan overall structure untuk kualitas dan maintainability. XP Proponents: incremental nature limits complexity as simplicity is a core value (KIS: Keep It Simple). Pair programming dan refactoring juga membantu menjaga struktur kode.' },
+    { tag:'t4', lbl:'Ch 4 · Manifestations', q:'Dari pilihan berikut, manakah yang merupakan contoh "Occurrence or Event" sebagai manifestasi analysis class?', opts:['Sensor suhu dalam sistem monitoring','Laporan penjualan mingguan','Proses transfer properti atau penyelesaian serangkaian gerakan robot','Divisi atau departemen dalam organisasi'], ans:2, exp:'Manifestasi analysis class: External entities (sensor), Things (laporan), Occurrences/Events (transfer properti, gerakan robot), Roles (manager, salesperson), Organizational units (divisi), Places (manufacturing floor), Structures (empat-roda kendaraan).' },
+    { tag:'t3', lbl:'Ch 3 · Agile Values', q:'Nilai Agile "Working software over comprehensive documentation" berarti...', opts:['Dokumentasi tidak penting dan harus dihapus','Software yang bekerja lebih bernilai daripada dokumentasi yang panjang, meski dokumentasi tetap memiliki nilai','Tim Agile tidak perlu menulis kode yang bersih','Customer tidak perlu diberi dokumentasi apapun'], ans:1, exp:'Agile Manifesto selalu mengatakan "while there is value in the items on the right, we value the items on the left more." Dokumentasi tetap ada nilainya — hanya saja working software yang bisa digunakan dan memberikan nilai bisnis lebih diprioritaskan.' },
+    { tag:'t4', lbl:'Ch 4 · Requirements', q:'Apa perbedaan "problem space" dan "solution space" dalam identifikasi analysis classes?', opts:['Problem space = requirements pelanggan, solution space = kode yang ditulis','Problem space = class yang diperlukan untuk mendeskripsikan solusi, solution space = class yang diperlukan untuk mengimplementasikan solusi','Keduanya tidak ada perbedaan yang signifikan','Problem space = class database, solution space = class UI'], ans:1, exp:'Problem space = class yang diperlukan untuk mendeskripsikan/menjelaskan solusi kepada customer (conceptual). Solution space = class yang diperlukan untuk benar-benar mengimplementasikan solusi (teknikal/konkret). Class di problem space fokus pada domain bisnis, solution space pada implementasi.' },
+  ],
+  essay: [
+    { num:'1', topic:'Agile Manifesto & Prinsip', chip:'25 poin',
+      ctx:'PT. Kreasi Digital baru saja memenangkan proyek redesign aplikasi layanan pelanggan untuk perusahaan telekomunikasi besar. Klien sangat paham teknologi dan ingin terlibat aktif dalam proses pengembangan, namun dokumen requirement awal yang mereka berikan sangat tipis dan berubah-ubah. Tim developer terdiri dari 7 orang yang sudah berpengalaman.',
+      pts:['Jelaskan 4 nilai utama Agile Manifesto dan berikan contoh konkret bagaimana masing-masing nilai diterapkan dalam proyek PT. Kreasi Digital.','Apa yang dimaksud dengan Agile sebagai "alternatif yang reasonable" — dalam kondisi apa Agile lebih baik, dan dalam kondisi apa model konvensional lebih baik?','Identifikasi minimal 3 tantangan (challenges) yang akan dihadapi PT. Kreasi Digital dalam menerapkan Agile untuk proyek ini.','Bagaimana Agile mengelola "cost of change" yang biasanya tinggi di model konvensional?'],
+      kunci:['4 values: (1) Individuals & interactions → daily standup tatap muka, retrospective; (2) Working software → demo setiap sprint ke klien telko; (3) Customer collaboration → klien aktif review setiap sprint, kasih feedback langsung; (4) Responding to change → backlog bisa diubah tiap sprint planning','Agile lebih baik: requirements volatile, customer bisa terlibat aktif, inovasi tinggi, proyek tidak safety-critical. Konvensional (Waterfall/V-Model) lebih baik: requirements stabil+jelas, sistem kritis (medis/penerbangan), regulasi ketat, tim tersebar geografis','Tantangan: (1) klien harus tersedia aktif setiap saat — apakah mereka bisa? (2) requirements berubah bisa mempengaruhi arsitektur yang sudah dibangun, (3) dokumentasi kurang lengkap bisa masalah untuk maintenance jangka panjang','Agile flattens cost of change via: incremental delivery (temukan masalah kecil-kecil), continuous unit testing (regression deteksi cepat), pair programming (kualitas kode sejak awal), refactoring (kode tetap bersih+mudah diubah)'] },
+    { num:'2', topic:'XP & Scrum — Implementasi Praktis', chip:'25 poin',
+      ctx:'"GoHealthApp" membangun aplikasi kesehatan untuk menghubungkan pasien dengan dokter. Tim: 9 orang (2 mobile dev, 3 backend, 1 UX, 1 QA, 1 devops, 1 product manager). Klien = RS Sehat Indonesia yang ingin update fitur setiap 2 minggu.',
+      pts:['Rancang struktur tim Scrum untuk GoHealthApp. Tentukan siapa yang menjadi Product Owner, Scrum Master, dan Development Team. Jelaskan alasan pilihanmu.','Jelaskan siklus satu Sprint lengkap untuk GoHealthApp: dari Sprint Planning sampai Sprint Retrospective. Berapa lama Sprint yang direkomendasikan?','Dari praktik XP, pilih 3 yang paling relevan untuk proyek GoHealthApp dan jelaskan bagaimana masing-masing diterapkan dan apa manfaatnya.','Bagaimana tim GoHealthApp menangani situasi: di tengah Sprint, muncul requirement baru bahwa aplikasi harus mendukung video call dokter-pasien?'],
+      kunci:['PO = perwakilan RS Sehat Indonesia (yang paling tahu kebutuhan bisnis & pasien). Scrum Master = product manager (fasilitasi, hapus blockers). Dev Team = 7 sisanya (cross-functional, self-organizing). Ideal 3-9 orang ✓','Sprint 2 minggu (sesuai permintaan klien). Flow: Sprint Planning (pilih backlog items, buat sprint goal) → Daily Standup 15 menit × 10 hari → Sprint Review (demo ke RS) → Sprint Retrospective (evaluasi proses tim)','XP relevan: (1) TDD — kritis untuk app kesehatan (salah logika = bahaya pasien), (2) Pair programming — mobile dev pair untuk kualitas dan knowledge sharing, (3) Continuous integration — setiap commit di-test otomatis via CI/CD pipeline, mencegah regression','Video call baru → TIDAK boleh langsung masuk sprint yang berjalan (sprint harus stable). PO menambahkan ke Product Backlog dengan prioritas tinggi → Dibahas di Sprint Planning berikutnya → Estimasi effort → Masuk sprint berikutnya'] },
+    { num:'3', topic:'Requirements Engineering — Elicitation & Validasi', chip:'25 poin',
+      ctx:'Kamu ditugaskan sebagai Business Analyst untuk sistem "SmartKantin" — aplikasi pemesanan makan siang digital untuk karyawan perusahaan manufaktur besar (5000 karyawan). Stakeholders: karyawan, pihak kantin, HR dept, dan IT dept.',
+      pts:['Rencanakan proses elicitation requirements untuk SmartKantin. Teknik apa yang akan digunakan untuk masing-masing stakeholder dan mengapa?','Identifikasi minimal 5 functional requirements dan 4 non-functional requirements untuk SmartKantin.','Berikan contoh 3 requirements yang TIDAK valid, dan perbaiki masing-masing menjadi requirements yang valid (verifiable, unambiguous, achievable).','Jelaskan bagaimana kamu akan melakukan validasi requirements untuk SmartKantin. Gunakan 5 kriteria validasi.'],
+      kunci:['Elicitation: Karyawan → survey online (5000 orang, efisien) + focus group 10 orang (explorasi kebutuhan). Pihak Kantin → interview mendalam (workflow saat ini, kapasitas, integrasi). HR → interview terstruktur (kebijakan makan, anggaran, aturan). IT → technical workshop (constraint sistem, integrasi HRIS)','Functional: pesan makan, pilih menu, bayar digital, lacak status pesanan, lihat riwayat, rating menu. Non-functional: performa (halaman < 3 detik), availability (99% saat jam makan 11-13), security (enkripsi data transaksi), usability (bisa dipakai tanpa training)','Tidak valid: "Aplikasi harus cepat" → Valid: "Waktu respons < 2 detik untuk 95% transaksi". "Aman" → "Data transaksi dienkripsi AES-256". "Mudah digunakan" → "User baru bisa memesan tanpa bantuan dalam < 5 menit berdasarkan usability test 10 user"','Validasi menggunakan: (1) Verifiable — ada test/acceptance criteria, (2) Consistent — tidak ada req yang bertentangan, (3) Achievable — feasible dengan tech dan budget, (4) Unambiguous — hanya satu interpretasi, (5) Complete — semua skenario tercakup'] },
+    { num:'4', topic:'Agile vs Conventional — Analisis Mendalam', chip:'25 poin',
+      ctx:'Seorang CTO startup "FinTechKu" meminta pendapatmu sebagai konsultan: mereka perlu membangun platform peer-to-peer lending (P2P). Requirements dari OJK (Otoritas Jasa Keuangan) sangat ketat dan sudah terdefinisi jelas. Namun fitur-fitur baru (inovasi produk) perlu bisa ditambahkan cepat mengikuti tren pasar.',
+      pts:['Analisis apakah "hybrid approach" (gabungan conventional untuk compliance layer + Agile untuk feature layer) bisa diterapkan untuk FinTechKu. Jelaskan alasannya.','Bagaimana Agile menangani requirements volatility dalam konteks FinTechKu? Apa saja tantangannya?','Jika FinTechKu memutuskan menggunakan Scrum, bagaimana tim harus mengelola "technical debt" yang mungkin timbul dari sprint-to-sprint?','Jelaskan perbedaan antara Product Backlog dan Sprint Backlog dalam Scrum. Siapa yang mengelola masing-masing?'],
+      kunci:['Hybrid approach masuk akal: Core compliance layer (OJK requirements sudah fixed+jelas) → V-Model atau Waterfall. Innovation layer (fitur baru P2P, UX improvement) → Scrum 2 minggu. Arsitektur harus modular agar dua layer bisa berkembang independen.','Agile menangani req volatility: customer (PO) aktif di setiap sprint planning untuk prioritasi ulang backlog. Tantangan FinTechKu: (1) perubahan OJK regulasi = mahal jika tidak di-anticipate, (2) konflik antara agility dan compliance rigor, (3) dokumentasi harus tetap lengkap untuk audit OJK','Technical debt management: (1) dedikasikan 20% sprint capacity untuk refactoring, (2) "Definition of Done" harus include code quality threshold, (3) gunakan static code analysis tools di CI pipeline, (4) sprint retrospective harus membahas tech debt yang timbul','Product Backlog: daftar SEMUA requirement+fitur yang terurut, dikelola oleh Product Owner, bisa berubah kapan saja. Sprint Backlog: subset PB yang dipilih untuk sprint tertentu, dikelola oleh Development Team, TIDAK berubah selama sprint berlangsung'] },
+  ]
+},
+
+// ──── PAKET C: UML & Modeling ────
+{
+  name: 'Paket C — UML & Modeling',
+  pg: [
+    { tag:'t5', lbl:'Ch 5 · UML Diagrams', q:'Use Case Diagram termasuk dalam kategori diagram UML...', opts:['Static views','Dynamic views','Structural views','Implementation views'], ans:1, exp:'UML dibagi: Static views (Class, Object, Component, Package, Deployment diagram) dan Dynamic views (Use Case, Sequence, Collaboration/Communication, Activity, Statechart diagram). Use Case menggambarkan interaksi dan perilaku — karenanya termasuk dynamic views.' },
+    { tag:'t5', lbl:'Ch 5 · Class Diagram', q:'Dalam class diagram UML, relasi yang menggambarkan "Ruangan tidak bisa exist tanpa Gedung" adalah...', opts:['Association','Aggregation (◇)','Composition (◆)','Inheritance (▷)'], ans:2, exp:'Composition (◆) = hubungan "has-a" yang KUAT — part tidak bisa exist tanpa whole. Gedung-Ruangan: ruangan tidak bisa exist jika gedungnya dihancurkan. Aggregation (◇) = "has-a" LEMAH — part bisa exist independen (anggota tim bisa pindah ke tim lain).' },
+    { tag:'t5', lbl:'Ch 5 · Sequence', q:'Apa perbedaan antara solid arrow dan dashed arrow dalam sequence diagram?', opts:['Solid = return message, Dashed = method call','Solid = method call/request, Dashed = return value/response','Solid = synchronous call, Dashed = asynchronous call','Solid = internal call, Dashed = external call'], ans:1, exp:'Sequence diagram convention: Solid arrow (→) = method call / message sending / request. Dashed arrow (- - →) = return value / response. Ini membantu membedakan arah komunikasi: siapa yang memanggil (solid) dan siapa yang mengembalikan nilai (dashed).' },
+    { tag:'t5', lbl:'Ch 5 · UML', q:'Deployment Diagram dalam UML digunakan untuk...', opts:['Menggambarkan interaksi antara user dan sistem','Menggambarkan distribusi software ke hardware/node fisik','Menggambarkan alur kerja atau business process','Menggambarkan struktur class dan relasi'], ans:1, exp:'Deployment diagram = structural/implementation diagram yang menggambarkan bagaimana software artifacts (executable, dll.) didistribusikan ke hardware nodes (server, device). Berguna untuk menggambarkan infrastruktur deployment: web server, database server, client device, dll.' },
+    { tag:'t4', lbl:'Ch 4 · Analysis Classes', q:'Dari kriteria berikut, manakah yang menentukan apakah sebuah noun adalah kandidat class yang baik?', opts:['Jumlah huruf dalam namanya','Retained information (harus diingat sistem) + Needed services (punya operasi yang dapat mengubah atributnya)','Bahwa ia disebutkan paling sering dalam dokumen requirements','Bahwa ia sudah ada di database yang lain'], ans:1, exp:'Kriteria potential class yang baik: (1) Retained information — sistem perlu mengingat informasi tentangnya, (2) Needed services — punya operasi yang bisa mengubah atributnya, (3) Multiple attributes — punya lebih dari satu atribut, (4) Common attributes & operations — berlaku untuk semua instance.' },
+    { tag:'t5', lbl:'Ch 5 · Class Diagram', q:'Dalam class diagram, "multiplicity" 1..* antara Customer dan Order berarti...', opts:['Satu Customer tepat satu Order','Satu Customer bisa memiliki nol hingga banyak Order','Satu Customer memiliki satu atau lebih Order','Banyak Customer berbagi satu Order'], ans:2, exp:'Multiplicity UML: 1 = tepat satu, 0..* = nol atau lebih (zero or many), 1..* = satu atau lebih (one or many), 0..1 = nol atau satu (optional). Customer 1 — 1..* Order: satu Customer memiliki SATU ATAU LEBIH Order (customer yang valid pasti punya minimal satu order).' },
+    { tag:'t5', lbl:'Ch 5 · Collaborations', q:'Dalam class-based modeling, "collaboration" antara dua class terjadi ketika...', opts:['Kedua class berada dalam package yang sama','Satu class tidak bisa memenuhi tanggung jawabnya sendiri dan perlu bantuan class lain','Kedua class memiliki atribut yang sama','Developer memutuskan untuk menggabungkan dua class menjadi satu'], ans:1, exp:'Collaboration: jika satu class tidak bisa memenuhi responsibilitasnya sendiri, ia perlu berkolaborasi dengan class lain. 3 jenis: is-part-of relationship, has-knowledge-of relationship, depends-upon relationship. Kolaborasi ini yang digambarkan sebagai association/dependency dalam class diagram.' },
+    { tag:'t5', lbl:'Ch 5 · Activity Diagram', q:'Activity diagram paling tepat digunakan untuk...', opts:['Menggambarkan struktur class dan atributnya','Menggambarkan alur kerja (workflow) atau business process secara visual','Menggambarkan interaksi message antar objek berurutan waktu','Menggambarkan perubahan state dari satu objek'], ans:1, exp:'Activity diagram = menggambarkan workflow/business process. Mirip flowchart tapi dalam notasi UML. Berguna untuk: menggambarkan langkah-langkah use case secara detail, business process mapping, menggambarkan logika kompleks. Statechart = perubahan state satu objek.' },
+    { tag:'t4', lbl:'Ch 4 · Use Case', q:'Relasi "<<extend>>" dalam use case diagram berarti...', opts:['Use case A extend (mewarisi) semua behavior dari use case B','Use case opsional yang mungkin terjadi dalam kondisi tertentu selama use case utama berjalan','Use case B harus selalu dieksekusi sebagai bagian dari use case A','Dua use case yang bisa saling menggantikan'], ans:1, exp:'<<extend>>: use case yang memperluas use case utama dalam kondisi/exception tertentu — opsional, tidak selalu terjadi. Contoh: "Kembalikan Buku" extends "Bayar Denda" (hanya jika terlambat). <<include>>: use case yang SELALU dieksekusi sebagai bagian dari use case lain.' },
+    { tag:'t5', lbl:'Ch 5 · Data Modeling', q:'Data modeling dalam requirements analysis terutama berfokus pada...', opts:['Struktur database yang akan diimplementasikan','Pemeriksaan data objects secara independen dari processing, dan bagaimana data objects berelasi satu sama lain','Performa query database yang akan digunakan','Enkripsi dan keamanan data dalam sistem'], ans:1, exp:'Data modeling = examines data objects independently of processing. Fokus pada data domain, membuat model pada level abstraksi customer, dan menunjukkan bagaimana data objects berelasi. Berbeda dari database design yang lebih teknikal — data modeling masih di level konseptual.' },
+    { tag:'t5', lbl:'Ch 5 · UML Static', q:'Object Diagram berbeda dari Class Diagram dalam hal...', opts:['Object Diagram lebih detail dari Class Diagram','Object Diagram menunjukkan instance konkret dari class pada satu titik waktu tertentu, bukan template generalnya','Object Diagram hanya untuk sistem real-time','Object Diagram tidak memiliki atribut'], ans:1, exp:'Class Diagram = template/blueprint (menunjukkan CLASS dan relasi umum). Object Diagram = snapshot dari sistem pada waktu tertentu (menunjukkan INSTANCE konkret dari class dengan nilai atribut spesifik). Object diagram berguna untuk mengilustrasikan contoh yang kompleks.' },
+    { tag:'t4', lbl:'Ch 4 · Class Attributes', q:'Saat mendefinisikan atribut sebuah class, kita harus mempertimbangkan bahwa...', opts:['Semua atribut harus bersifat private','Atribut yang relevan bergantung pada konteks penggunaan sistem — class yang sama bisa punya atribut berbeda untuk sistem yang berbeda','Setiap class harus punya minimal 10 atribut','Atribut harus selalu berupa tipe data primitif'], ans:1, exp:'Contoh dari materi: untuk "baseball player" — Playing Statistics software butuh atribut: nama, posisi, batting average, fielding percentage. Pension Fund software butuh: average salary, credit toward vesting, pension options. Class yang sama, atribut BERBEDA tergantung konteks sistem.' },
+    { tag:'t5', lbl:'Ch 5 · Component Diagram', q:'Component diagram menggambarkan...', opts:['Interaksi user dengan sistem','Komponen software dan ketergantungan antar komponen (interfaces, dependencies)','Urutan pesan antar objek','Distribusi software ke hardware'], ans:1, exp:'Component diagram = structural diagram yang menggambarkan komponen software (executable, library, source file, dll.) dan dependensi/interface antar komponen. Berguna untuk menggambarkan arsitektur software di level komponen — lebih tinggi dari class level.' },
+    { tag:'t5', lbl:'Ch 5 · Statechart', q:'Statechart (State Machine) diagram paling tepat untuk menggambarkan...', opts:['Aliran data dari satu proses ke proses lain','Perubahan state dari satu objek sebagai respons terhadap events','Struktur fisik deployment sistem','Urutan chronologis message antar objek'], ans:1, exp:'Statechart/State Machine diagram: menggambarkan lifecycle dari satu objek — bagaimana ia berubah dari state ke state sebagai respons terhadap events. Contoh: Order object: Created → Confirmed → Shipped → Delivered → Completed. Atau: Lampu: On ↔ Off.' },
+    { tag:'t4', lbl:'Ch 4 · Associations', q:'Dalam class-based modeling, "association" antara dua class menunjukkan bahwa...', opts:['Satu class mewarisi semua property dari class lain','Kedua class memiliki hubungan atau keterkaitan dalam model','Satu class dibuat oleh class lain','Kedua class tidak bisa exist secara bersamaan'], ans:1, exp:'Association = hubungan/keterkaitan antara dua analysis class. Dalam UML bisa diperhalus dengan menentukan multiplicity (cardinality) — berapa banyak instance satu class berelasi dengan instance class lain. Association adalah relasi yang paling umum dan netral dalam UML.' },
+    { tag:'t5', lbl:'Ch 5 · Sequence Elements', q:'Dalam sequence diagram, kapan "activation bar" muncul pada lifeline?', opts:['Selama seluruh durasi diagram','Hanya saat objek pertama kali dibuat','Selama periode di mana objek sedang aktif mengeksekusi suatu operasi','Hanya pada saat objek menerima pesan pertama'], ans:2, exp:'Activation bar (kotak sempit pada lifeline) = menunjukkan periode di mana objek sedang AKTIF mengeksekusi suatu operasi. Saat operasi selesai, activation bar berakhir. Satu objek bisa memiliki beberapa activation bar di titik waktu berbeda (setiap kali dipanggil).' },
+    { tag:'t5', lbl:'Ch 5 · UML', q:'Collaboration (Communication) Diagram berbeda dari Sequence Diagram terutama dalam hal...', opts:['Collaboration Diagram lebih detail','Collaboration Diagram menekankan structural organization of objects, sementara Sequence Diagram menekankan urutan waktu (time ordering)','Collaboration Diagram hanya untuk sistem terdistribusi','Collaboration Diagram tidak menunjukkan pesan antar objek'], ans:1, exp:'Keduanya menggambarkan interaksi antar objek, tapi: Sequence Diagram → fokus pada TIME ORDERING (urutan kronologis, lifeline vertikal menunjukkan waktu berjalan ke bawah). Collaboration Diagram → fokus pada STRUCTURAL RELATIONSHIP (bagaimana objek terhubung secara struktural, biasanya digambar sebagai graph).' },
+    { tag:'t4', lbl:'Ch 4 · Requirements Bridge', q:'Analysis model berperan sebagai "jembatan" antara...', opts:['Customer dan developer','System description/requirements dan design model','Functional dan non-functional requirements','Planning dan construction phase'], ans:1, exp:'Analysis model adalah jembatan antara "system description" (apa yang pelanggan minta) dan "design model" (bagaimana developer akan membangunnya). Ia menerjemahkan kebutuhan dalam bahasa yang bisa dipahami oleh kedua pihak — cukup formal untuk di-review tapi belum terlalu teknikal.' },
+    { tag:'t5', lbl:'Ch 5 · Rules of Thumb', q:'Salah satu "rules of thumb" dalam membangun analysis model adalah "minimize coupling". Ini berarti...', opts:['Gunakan sesedikit mungkin class dalam model','Kurangi ketergantungan antar elemen sistem agar perubahan pada satu elemen tidak menyebabkan dampak besar pada elemen lain','Pastikan semua class saling terhubung','Gunakan hanya satu jenis relasi dalam seluruh model'], ans:1, exp:'Minimize coupling = kurangi ketergantungan antar bagian sistem. Low coupling → perubahan di satu modul tidak menyebabkan perubahan di banyak modul lain. Kebalikannya adalah high cohesion (setiap modul fokus pada satu hal). Prinsip ini fundamental dalam software design.' },
+    { tag:'t4', lbl:'Ch 4 · Purpose of Analysis', q:'Mengapa analysis model harus fokus pada requirements yang "visible within the problem or business domain"?', opts:['Untuk memudahkan programming','Untuk menjaga level abstraksi yang cukup tinggi — belum membahas implementasi detail (yang merupakan domain desain, bukan analisis)','Untuk memastikan model bisa dimengerti oleh developer saja','Untuk menghindari penggunaan UML'], ans:1, exp:'Rules of Thumb (Pressman): model harus fokus pada requirements visible di business/problem domain pada level abstraksi yang relatively high. Delay consideration of infrastructure dan non-functional models until DESIGN phase. Analysis = APA, Design = BAGAIMANA.' },
+  ],
+  essay: [
+    { num:'1', topic:'UML — Class Diagram & Relasi', chip:'25 poin',
+      ctx:'Sistem "TokoOnline" memiliki entitas: Customer (bisa memesan banyak Order), Order (berisi detail tanggal, status, bisa memiliki banyak OrderItem), OrderItem (merujuk ke Product dengan quantity), Product (punya kategori, stok, harga), dan Payment (dibuat untuk setiap Order, bisa berupa CreditCard, Transfer, atau COD).',
+      pts:['Buat class diagram yang mencakup semua class di atas. Sertakan minimal 3 atribut dan 2 method untuk setiap class.','Tentukan relasi antar semua class (association, aggregation, composition, inheritance) dengan justifikasi mengapa relasi tersebut dipilih.','Tambahkan multiplicity pada semua relasi dan jelaskan maknanya.','Identifikasi apakah Payment sebaiknya menjadi abstract class dengan subclass (CreditCard, Transfer, COD). Jelaskan keuntungan pendekatan ini.'],
+      kunci:['Customer: -id, -nama, -email, -alamat | +daftarOrder(), +editProfil(). Order: -orderId, -tanggal, -status, -total | +hitungTotal(), +batalkan(). OrderItem: -qty, -harga | +getSubtotal(). Product: -nama, -stok, -harga, -kategori | +cekStok(), +updateStok(). Payment: -jumlah, -tanggal, -status | +proses(), +verifikasi()','Relasi: Customer →(association)→ Order (customer punya order tapi order bisa exist independen? → Composition lebih tepat karena Order tanpa Customer tidak bermakna). Order →(composition)→ OrderItem (item tidak exist tanpa order). OrderItem →(association)→ Product. Payment →(inheritance)→ CreditCard, Transfer, COD','Multiplicity: Customer 1 — 0..* Order (customer bisa tidak punya order). Order 1 — 1..* OrderItem (order pasti ada minimal 1 item). OrderItem *— 1 Product (banyak item bisa merujuk 1 produk). Order 1 — 0..1 Payment (bisa belum dibayar)','Abstract Payment class: keuntungan → polymorphism (bisa panggil payment.proses() tanpa tahu tipe spesifik), extensible (tambah e-wallet tanpa ubah kode Order), separation of concern (logika pembayaran terpisah per metode). Ini adalah design pattern Strategy.' },
+    { num:'2', topic:'UML — Use Case & Sequence Diagram', chip:'25 poin',
+      ctx:'Sistem "ATM BankCerdas" memiliki fungsi: nasabah bisa melakukan: Cek Saldo, Tarik Tunai, Transfer, dan Ganti PIN. Sebelum melakukan semua fungsi, nasabah harus Insert Card dan Enter PIN (validasi). Jika saldo tidak cukup saat Tarik Tunai, sistem akan menampilkan pesan error. Sistem terhubung ke Core Banking System.',
+      pts:['Buat Use Case Diagram untuk ATM BankCerdas. Identifikasi semua actor, use case, dan gunakan relasi <<include>> dan <<extend>> yang tepat.','Buat Sequence Diagram untuk skenario "Tarik Tunai berhasil". Objek yang terlibat: Nasabah, ATM Interface, ATM Controller, Account Service, Core Banking System.','Jelaskan perbedaan antara <<include>> dan <<extend>> dengan menggunakan contoh dari diagram ATM di atas.','Jika ATM BankCerdas juga bisa digunakan oleh Teknisi untuk maintenance, tambahkan actor Teknisi beserta use case-nya dan jelaskan bagaimana relasi antar actor.'],
+      kunci:['Actor: Nasabah, Core Banking System (secondary actor). Use Case: Insert Card, Enter PIN, Cek Saldo, Tarik Tunai, Transfer, Ganti PIN. Include: semua use case utama <<include>> "Insert Card" dan "Enter PIN" (selalu dieksekusi). Extend: "Tarik Tunai" <<extend>> "Tampilkan Error Saldo" (hanya jika saldo tidak cukup)','Sequence: Nasabah→ATMInterface: insertCard(), enterPIN(). ATMInterface→ATMController: validatePIN(). ATMController→AccountService: checkBalance(amount). AccountService→CoreBanking: queryBalance(). [return saldo cukup]. ATMController→ATMController: dispenseCash(). ATM→Nasabah: keluarkan uang+struk','<<include>>: use case yang SELALU dieksekusi sebagai bagian dari use case lain (mandatory). <<extend>>: use case opsional yang hanya dieksekusi dalam kondisi tertentu (conditional/exception). Contoh ATM: Insert Card <<include>> di semua use case (wajib). Error Saldo <<extend>> Tarik Tunai (hanya jika saldo tidak cukup)','Teknisi actor: use case = Restart ATM, Isi Uang Tunai, Cek Status Mesin, Lihat Log Error. Teknisi tidak menggunakan Insert Card/PIN nasabah — memiliki autentikasi terpisah. Nasabah dan Teknisi adalah dua actor berbeda yang berinteraksi dengan use case berbeda pula'] },
+    { num:'3', topic:'Requirements Modeling — Analysis Classes', chip:'25 poin',
+      ctx:'Deskripsi sistem "SiCepat Express" (layanan pengiriman): Pengirim mendaftarkan paket dengan detail berat, dimensi, dan tujuan. Kurir mengambil paket dari pengirim. Sistem menghitung tarif berdasarkan berat dan jarak. Paket di-track statusnya. Penerima menerima notifikasi. Admin mengelola armada kurir.',
+      pts:['Lakukan "grammatical parse" terhadap deskripsi SiCepat Express. Underline semua noun/noun phrase dan tentukan mana yang layak menjadi class.','Untuk setiap class yang dipilih, tentukan: jenis manifestasinya (external entity, thing, occurrence, role, dll.), atribut-atribut utamanya, dan operations utamanya.','Identifikasi kolaborasi (collaborations) antar class dan gambarkan atau deskripsikan hubungannya. Gunakan is-part-of, has-knowledge-of, atau depends-upon.','Bedakan mana yang termasuk "problem space" dan mana yang termasuk "solution space" dari class-class yang telah kamu identifikasi.'],
+      kunci:['Grammatical parse nouns: Pengirim, Paket, Kurir, Sistem (terlalu generik), Tarif, Tujuan, Armada, Admin, Penerima, Status, Notifikasi. Yang layak jadi class: Pengirim, Paket, Kurir, Tarif/Pengiriman, Penerima, Admin, Notifikasi. Yang tidak layak: Sistem (too broad), Status (atribut Paket)','Pengirim: role, atribut: nama/alamat/telp, ops: daftarPaket(). Paket: thing, atribut: berat/dimensi/tujuan/status, ops: hitungTarif()/updateStatus(). Kurir: role, atribut: id/nama/kendaraan, ops: ambilPaket()/konfirmasiPengiriman(). Tarif: occurrence, atribut: nilaiTarif/jarak, ops: hitung()','Kolaborasi: Pengirim "depends-upon" Paket (pengirim mendaftarkan paket). Paket "has-knowledge-of" Kurir (paket tahu kurir yang mengambilnya). Paket "is-part-of" Pengiriman. Admin "depends-upon" Kurir (admin mengelola kurir)','Problem space: Pengirim, Penerima, Kurir, Paket (domain bisnis nyata). Solution space: Notifikasi, TarifCalculator, TrackingService (implementasi teknikal yang membantu menyelesaikan masalah bisnis)'] },
+    { num:'4', topic:'Analysis Model — Studi Kasus Komprehensif', chip:'25 poin',
+      ctx:'Sistem "HealthMonitor" adalah wearable device + mobile app untuk monitoring kesehatan. Device mencatat: detak jantung, langkah kaki, kalori terbakar, dan kualitas tidur. Data tersinkronisasi ke app. User bisa melihat laporan harian/mingguan. Dokter (dengan izin user) bisa mengakses data pasiennya.',
+      pts:['Buat Use Case Diagram untuk HealthMonitor. Identifikasi semua actor (termasuk yang secondary/external) dan use case utamanya.','Identifikasi analysis classes dari sistem HealthMonitor. Untuk setiap class sebutkan minimal 3 atribut dan 2 method.','Buat Sequence Diagram untuk skenario "User melihat laporan mingguan detak jantung". Objek: User, MobileApp, ReportService, DataRepository.','Buat Statechart Diagram untuk objek "SyncData" — menggambarkan state: Idle, Syncing, Sync Complete, Sync Failed. Tentukan events yang men-trigger transisi antar state.'],
+      kunci:['Actors: User (primary), Dokter (secondary, dengan izin), WearableDevice (secondary, hardware), CloudServer (secondary). Use Cases: Lihat Detak Jantung, Lihat Laporan Harian/Mingguan, Set Target Kesehatan, Grant Akses Dokter, Lihat Data Pasien (Dokter), Sync Data, Set Notifikasi Alert','Classes: User (-id,-nama,-email,-targetKesehatan | +lihatLaporan(), +grantAkses()), HeartRateRecord (-timestamp,-bpm,-status | +isAbnormal()), SleepRecord (-mulai,-selesai,-kualitas | +getDurasi()), DailyReport (-tanggal,-totalLangkah,-kalori | +generate()), WeeklyReport (-minggu | +compare()), DoctorAccess (-dokter,-user,-expiry | +isValid())','Sequence Laporan: User→App: requestWeeklyReport(startDate, endDate). App→ReportService: generateWeekly(userId, range). ReportService→DataRepository: fetchHeartRateData(userId, range). DataRepository→ReportService: [heartRateList]. ReportService→ReportService: processAndAggregate(). ReportService→App: WeeklyReportDTO. App→User: displayReport()','Statechart SyncData: Idle --[syncTriggered]--> Syncing --[dataReceived]--> SyncComplete --[resetTimer]--> Idle. Syncing --[networkError/timeout]--> SyncFailed --[retrySync]--> Syncing. SyncFailed --[cancelSync]--> Idle. SyncComplete juga trigger notification ke User'] },
+  ]
+},
+
+// ──── PAKET D: Arsitektur & Integrasi ────
+{
+  name: 'Paket D — Arsitektur & Integrasi',
+  pg: [
+    { tag:'t6', lbl:'Ch 6 · Architecture', q:'Prinsip arsitektur "Economy" berarti...', opts:['Menghemat biaya pengembangan sebanyak mungkin','Software yang terbaik adalah yang tidak berlebihan (uncluttered) dan menggunakan abstraksi untuk mengurangi detail yang tidak perlu','Gunakan komponen yang paling murah','Minimalisasi jumlah developer dalam tim'], ans:1, exp:'Economy dalam architectural considerations: best software is uncluttered dan relies on abstraction to reduce unnecessary detail. Prinsip ini mendorong simplicity dan elegance dalam desain arsitektur.' },
+    { tag:'t6', lbl:'Ch 6 · Architectural Tradeoff', q:'Langkah pertama dalam Architectural Tradeoff Analysis adalah...', opts:['Mengidentifikasi sensitivity points','Collect scenarios (kumpulkan skenario penggunaan)','Mendeskripsikan architectural styles yang dipilih','Evaluasi quality attributes'], ans:1, exp:'Urutan Architectural Tradeoff Analysis: (1) Collect scenarios, (2) Elicit requirements, constraints, environment, (3) Describe architectural styles/patterns chosen, (4) Evaluate quality attributes, (5) Identify sensitivity, (6) Critique candidate architectures.' },
+    { tag:'t6', lbl:'Ch 6 · Complexity', q:'"Flow dependencies" dalam architectural complexity adalah...', opts:['Ketergantungan antara komponen yang berbagi resource yang sama','Ketergantungan antara producers dan consumers of resources','Batasan pada relative flow of control','Ketergantungan karena inheritance antar class'], ans:1, exp:'3 jenis architectural dependencies: (1) Sharing dependencies = producers/consumers yang berbagi resource sama, (2) Flow dependencies = dependence antara producers dan consumers of resources (aliran data/kontrol), (3) Constrained dependencies = batasan pada relative flow of control.' },
+    { tag:'t6', lbl:'Ch 6 · Patterns', q:'Sebuah "archetype" dalam architectural design adalah...', opts:['Diagram arsitektur yang paling umum digunakan','Class atau pattern yang merepresentasikan core abstraction yang kritis untuk arsitektur (abstract building blocks)','Nama lain untuk architectural pattern','Template untuk menulis requirement'], ans:1, exp:'Archetype = class/pattern yang merepresentasikan core abstraction yang kritis untuk arsitektur sistem. Ia adalah "abstract building blocks" yang mendefinisikan struktur fundamental sistem. Contoh: Controller, Node, Detector, Indicator (dari SafeHome security system).' },
+    { tag:'t6', lbl:'Ch 6 · Pattern Review', q:'Dalam Pattern-Based Architecture Review, langkah "identify architecture patterns used" bertujuan untuk...', opts:['Menghitung berapa banyak pattern yang digunakan','Mencocokkan struktur sistem dengan struktur dari pattern yang digunakan, untuk kemudian mengevaluasi efeknya terhadap quality attributes','Membuat daftar semua design patterns yang ada','Mengidentifikasi developer yang merancang setiap pattern'], ans:1, exp:'Langkah PBAR: identify patterns → match system structure to patterns\' structure → use documentation to determine each pattern\'s effect on quality attributes → identify quality issues raised. Tujuannya adalah memahami implikasi quality dari pilihan architectural pattern.' },
+    { tag:'t6', lbl:'Ch 6 · Visibility', q:'Prinsip "Visibility" dalam architectural considerations berarti...', opts:['User interface harus jelas dan mudah dilihat','Keputusan arsitektur dan alasan di baliknya harus obvious bagi software engineers yang memeriksa model di kemudian hari','Semua komponen harus dapat dilihat di satu diagram','Arsitektur harus dapat di-visualisasikan dengan tools', ], ans:1, exp:'Visibility = architectural decisions dan ALASANNYA harus obvious bagi engineer yang memeriksa model nanti. Ini mendorong dokumentasi arsitektur yang jelas — tidak cukup hanya tahu "apa"-nya, tapi juga "mengapa" keputusan tertentu diambil.' },
+    { tag:'t5', lbl:'Ch 5 · UML Refined', q:'Dalam "refined component structure" seperti sistem SafeHome, level paling atas biasanya adalah...', opts:['Individual functions atau methods','High-level subsystems atau executive components yang mengkoordinasikan komponen di bawahnya','Individual class atau objects','Database schema'], ans:1, exp:'Refined component structure memiliki hierarki: level tertinggi = executive/coordinator component (misal: SafeHome Executive). Di bawahnya = subsystem (Security, Communication Management). Di bawahnya lagi = individual components. Hierarki ini menggambarkan decomposition fungsional sistem.' },
+    { tag:'t3', lbl:'Ch 3 · Integration', q:'Prinsip "Continuous Integration" dalam XP/Agile berarti...', opts:['Semua developer bekerja di satu kantor yang sama','Kode dari semua developer di-merge dan di-test otomatis beberapa kali sehari untuk mendeteksi integration problems sesegera mungkin','Software dirilis ke production setiap hari','Database selalu tersinkronisasi dengan kode terbaru'], ans:1, exp:'Continuous Integration (CI): semua developer merge kode ke shared repository beberapa kali sehari. Setiap merge memicu automated build dan testing. Manfaat: deteksi integration bugs lebih awal, menghindari "integration hell" saat akhir sprint, feedback cepat.' },
+    { tag:'t2', lbl:'Ch 2 · Adaptation', q:'Faktor apa saja yang mempengaruhi bagaimana sebuah process model diadaptasi?', opts:['Hanya ukuran tim dan budget','Overall flow aktivitas, derajat definisi actions/tasks, work products yang diidentifikasi, cara QA diterapkan, dan level keterlibatan customer','Hanya preferensi manajer proyek','Hanya bahasa pemrograman yang digunakan'], ans:1, exp:'Adapting a process model mempertimbangkan: (1) overall flow dan interdependencies, (2) degree of definition dalam framework activity, (3) work products yang required, (4) cara QA diterapkan, (5) project tracking mechanisms, (6) degree of rigor, (7) customer involvement level, (8) team autonomy level.' },
+    { tag:'t4', lbl:'Ch 4 · Analysis', q:'Tujuan utama "requirements analysis" adalah untuk...', opts:['Langsung membuat solusi teknis','Specify operational characteristics software, indicate interface dengan system elements lain, dan establish constraints yang harus dipenuhi','Membuat desain database','Memilih bahasa pemrograman yang akan digunakan'], ans:1, exp:'Requirements analysis: (1) specifies software\'s operational characteristics — bagaimana software beroperasi, (2) indicates software\'s interface with other system elements — bagaimana terhubung ke sistem lain, (3) establishes constraints — batasan yang harus dipenuhi.' },
+    { tag:'t6', lbl:'Ch 6 · Symmetry', q:'"Symmetry" dalam architectural considerations mengandung arti bahwa...', opts:['Tampilan UI harus simetris secara visual','Arsitektur yang simetris mengimplikasikan sistem yang konsisten dan balanced dalam atributnya','Semua komponen harus memiliki ukuran yang sama','Setiap function harus memiliki pasangan fungsi yang berlawanan'], ans:1, exp:'Architectural symmetry = arsitektur yang simetris mengimplikasikan sistem yang consistent dan balanced. Misalnya: jika ada create, ada delete. Jika ada encode, ada decode. Symmetry memudahkan pemahaman dan prediksi perilaku sistem.' },
+    { tag:'t2', lbl:'Ch 2 · Component Based', q:'Component-Based Development (CBD) adalah proses yang tepat digunakan ketika...', opts:['Tim masih baru dalam software development','Reuse adalah objective pengembangan — memanfaatkan komponen yang sudah ada (mirip dengan Spiral Model)','Sistem tidak memerlukan testing ekstensif','Proyek sangat kecil dan sederhana'], ans:1, exp:'CBD diterapkan ketika reuse adalah development objective. Mirip dengan Spiral Model dalam iterasinya. Mengurangi development time dan cost dengan memanfaatkan komponen yang sudah proven. Tantangan: menemukan komponen yang tepat, memastikan compatibility, dan mengelola dependencies.' },
+    { tag:'t2', lbl:'Ch 2 · Unified Process', q:'Unified Process (UP) digambarkan sebagai...', opts:['Hanya satu tahap, bukan multi-phase','Use-case driven, architecture-centric, iterative and incremental process yang erat dengan UML','Waterfall yang menggunakan UML untuk dokumentasi','Agile process yang tidak memerlukan UML'], ans:1, exp:'Unified Process (UP) = "use-case driven, architecture-centric, iterative and incremental" software process yang closely aligned dengan UML. Use-case driven = requirements dinyatakan sebagai use cases. Architecture-centric = arsitektur menjadi fokus utama. Iterative & incremental = dikembangkan dalam iterasi.' },
+    { tag:'t1', lbl:'Ch 1 · AI Software', q:'AI software (robotics, neural nets, game playing) memiliki karakteristik unik bahwa...', opts:['Tidak memerlukan proses engineering khusus','Ia menggabungkan algoritma non-numeric yang memecahkan masalah yang sulit untuk komputasi konvensional','Selalu lebih mudah dikembangkan dari software biasa','Tidak memerlukan data structures atau documentation'], ans:1, exp:'AI software = algorithms that are non-numeric in nature, attempting to solve problems for which conventional approaches would be inadequate. Contoh: chess/go-playing AI, robot navigation, neural networks untuk pattern recognition. Berbeda dari conventional software dalam cara ia "menyelesaikan masalah".' },
+    { tag:'t3', lbl:'Ch 3 · Agile Design', q:'XP menggunakan "CRC cards" (Class-Responsibility-Collaborator) untuk...', opts:['Melakukan code review secara formal','Mengidentifikasi dan mengorganisasi class yang relevan dengan software increment saat ini — satu-satunya design work product dalam XP','Mendokumentasikan semua requirement dari customer','Mengelola sprint backlog'], ans:1, exp:'CRC cards dalam XP: index cards yang mengidentifikasi class, responsibilities, dan collaborators. Ini adalah SATU-SATUNYA design work product dalam XP (karena XP memiliki minimal design philosophy). Berguna untuk brainstorming dan collaborative design sessions.' },
+    { tag:'t6', lbl:'Ch 6 · Emergence', q:'"Emergence" sebagai prinsip arsitektur mengacu pada...', opts:['Arsitektur yang muncul secara bertahap tanpa perencanaan','Emergent, self-organized behavior and control dalam sistem','Fitur-fitur yang ditambahkan customer di akhir proyek','Perubahan arsitektur yang tidak terduga'], ans:1, exp:'Emergence dalam architectural considerations = emergent, self-organized behavior and control. Mengacu pada kemampuan sistem untuk menunjukkan perilaku kompleks yang emerge dari interaksi komponen-komponen yang lebih sederhana. Ini adalah properti desirable dalam sistem yang adaptif.' },
+    { tag:'t2', lbl:'Ch 2 · Formal Methods', q:'Model "Formal Methods" dalam software engineering menekankan...', opts:['Penggunaan tools yang formal dan berlisensi','Mathematical specification of requirements yang memudahkan penemuan dan eliminasi ambiguity, incompleteness, dan inconsistency','Dokumentasi formal yang lengkap dan terstruktur','Meeting formal antara semua stakeholder'], ans:1, exp:'Formal Methods = pendekatan yang menekankan mathematical specification of requirements. Keuntungan: mudah menemukan dan mengeliminasi ambiguity, incompleteness, dan inconsistency dari requirements. Digunakan untuk sistem yang sangat kritis (avionics, medical devices).' },
+    { tag:'t4', lbl:'Ch 4 · Functional Requirements', q:'Manakah yang merupakan functional requirement yang paling baik ditulis?', opts:['Sistem harus reliable','Sistem harus mudah digunakan','Sistem harus memungkinkan administrator menambahkan user baru dengan mengisi form yang berisi nama, email, dan role, kemudian mengirimkan email aktivasi','Sistem harus aman dan terlindungi'], ans:2, exp:'Functional requirement yang baik: spesifik (admin menambah user), terukur (via form dengan field tertentu), dan verifiable (ada outcome yang jelas: email aktivasi terkirim). Tiga opsi lainnya adalah non-functional yang terlalu vague (reliable, easy to use, secure — tidak ada acceptance criteria).' },
+    { tag:'t3', lbl:'Ch 3 · Requirements Volatility', q:'Bagaimana XP menangani "conflicting customer needs"?', opts:['Memilih satu customer dan mengabaikan yang lain','Ini adalah tantangan dalam XP — berbeda customer mungkin punya visi atau kewenangan berbeda yang perlu diasimilasi/direkonsiliasi','XP secara otomatis memprioritaskan kebutuhan tertinggi','XP memerlukan semua customer untuk setuju sebelum sprint dimulai'], ans:1, exp:'XP Debate: conflicting customer needs = different customers\' needs yang perlu diasimilasi. Different visions atau beyond their authority. Ini adalah weakness XP yang diakui. Dalam praktiknya, Product Owner (dalam Scrum) berperan sebagai "single voice of customer" untuk menghindari konflik ini.' },
+    { tag:'t6', lbl:'Ch 6 · Architectural Spacing', q:'"Spacing" dalam prinsip arsitektur (Separation of Concerns) berarti...', opts:['Memberikan jarak fisik antar server dalam data center','Pemisahan concerns dalam desain tanpa memperkenalkan hidden dependencies','Memastikan semua developer bekerja di workspace yang cukup luas','Menggunakan whitespace yang cukup dalam kode'], ans:1, exp:'Spacing = Separation of Concerns: setiap bagian sistem menangani satu concern/tanggung jawab, terpisah dari yang lain, TANPA hidden dependencies. Ini memungkinkan setiap bagian dipahami, dimodifikasi, dan diuji secara independen. Foundational principle dari good software design.' },
+  ],
+  essay: [
+    { num:'1', topic:'Architectural Design — Pattern & Quality', chip:'25 poin',
+      ctx:'Startup "StreamNow" membangun platform video streaming mirip YouTube. Mereka perlu: mendukung 10 juta user concurrent, video bisa diupload dan diproses (transcoding ke berbagai resolusi), konten harus didelivery cepat ke seluruh dunia, dan sistem harus bisa di-scale saat viral content.',
+      pts:['Rekomendasikan arsitektur yang tepat untuk StreamNow (Monolithic vs Microservices). Justifikasi dengan kondisi spesifik yang disebutkan.','Jelaskan konsep "quality attributes" dalam arsitektur. Identifikasi minimal 4 quality attributes yang kritis untuk StreamNow dan bagaimana arsitektur yang kamu pilih mendukungnya.','Jelaskan prinsip-prinsip arsitektur (Economy, Visibility, Spacing, Symmetry, Emergence) dan berikan contoh penerapannya di StreamNow.','Gambarkan atau deskripsikan high-level component structure StreamNow. Identifikasi setidaknya 5 komponen utama dan interaksi antar komponen.'],
+      kunci:['Microservices lebih tepat untuk StreamNow: (1) 10 juta concurrent user = butuh scale independent (video delivery service di-scale lebih dari auth service), (2) video transcoding = compute-intensive, bisa pakai dedicated service dengan GPU, (3) tim besar bisa kerja parallel per service','Quality attributes: Performance (latency video streaming < 200ms), Scalability (handle viral content 10x traffic spike), Availability (99.9% uptime, CDN global), Reliability (video tidak corrupt), Security (DRM, autentikasi). Microservices mendukung: tiap service scale independently','Economy: minimal service hanya yang benar-benar dibutuhkan. Visibility: architecture decision documented (kenapa pakai CDN, kenapa microservices). Spacing: VideoService terpisah dari AuthService terpisah dari TranscodingService. Symmetry: upload flow simetris dengan download flow. Emergence: CDN adaptive bitrate','Komponen: (1) API Gateway (routing), (2) Auth Service (login/JWT), (3) Upload Service (receive video), (4) Transcoding Service (proses ke 480p/720p/1080p), (5) CDN Layer (global delivery), (6) Search Service, (7) Recommendation Service, (8) Database per service'] },
+    { num:'2', topic:'Integrasi Seluruh Materi — Siklus Hidup Proyek', chip:'25 poin',
+      ctx:'Kamu dipercaya memimpin proyek "SmartCity Dashboard" — sebuah platform monitoring kota (traffic, polusi, energi, keamanan) yang akan digunakan oleh Pemkot Jakarta. Tim: 12 orang. Stakeholders: Dinas Perhubungan, Dinas Lingkungan, PLN, dan Polri. Requirements: beragam dan masih perlu digali. Timeline: 18 bulan.',
+      pts:['Pilih dan justifikasi process model yang paling tepat untuk SmartCity Dashboard. Pertimbangkan semua faktor yang ada.','Rancang proses requirements elicitation untuk proyek ini. Teknik apa yang digunakan untuk setiap stakeholder dan mengapa?','Identifikasi minimal 5 functional dan 3 non-functional requirements untuk SmartCity Dashboard.','Buat high-level architecture untuk SmartCity Dashboard. Jelaskan komponen-komponen utama dan bagaimana data mengalir dari sensor ke dashboard.'],
+      kunci:['Spiral Model atau Incremental Agile paling tepat: (1) requirements masih perlu digali (tidak bisa Waterfall), (2) multiple stakeholders dengan kebutuhan berbeda, (3) 18 bulan = cukup untuk beberapa iteration, (4) government project = butuh formal milestone tapi juga perlu feedback loop. Spiral: tiap iteration = satu dinas.','Elicitation: Dishub → observasi langsung operasional traffic control center + interview. Dinas Lingkungan → FAST meeting untuk prioritas parameter. PLN → workshop teknis (integrasi data meter). Polri → interview terstruktur + review dokumen SOP. Semua → prototyping dashboard untuk validasi','Functional: realtime display traffic map, alert otomatis jika parameter melebihi threshold, historical analytics & report, user management per dinas, API untuk integrasi sensor. Non-functional: latency < 5 detik untuk data realtime, availability 99.5%, security (data keamanan Polri harus restricted)','Architecture: IoT Sensors → Data Ingestion Layer (Apache Kafka) → Processing Layer (stream processing, threshold detection) → Storage Layer (time-series DB untuk sensor data, relational DB untuk konfigurasi) → API Layer → Dashboard Frontend (React). Alert Engine terpisah untuk notifikasi real-time'] },
+    { num:'3', topic:'Architectural Design — Analysis & Tradeoff', chip:'25 poin',
+      ctx:'Perusahaan logistik "KirimCepat" memiliki sistem monolitik yang sudah berumur 10 tahun. Sistem ini menangani: pemrosesan order, tracking paket, manajemen kurir, billing, dan laporan. Sistem semakin lambat dan sulit di-maintain. CTO ingin migrasi ke arsitektur modern.',
+      pts:['Jelaskan masalah yang biasanya terjadi pada sistem monolitik yang sudah tua seperti KirimCepat. Gunakan konsep architectural complexity (sharing dependencies, flow dependencies, constrained dependencies).','Rancang strategi migrasi dari monolitik ke microservices untuk KirimCepat. Pertimbangkan pendekatan "Strangler Fig Pattern" atau "Big Bang".','Jelaskan proses Architectural Tradeoff Analysis yang harus dilakukan sebelum memutuskan arsitektur baru.','Identifikasi setidaknya 5 microservice yang akan dibuat dan jelaskan tanggung jawab masing-masing. Gambarkan atau deskripsikan bagaimana mereka berinteraksi.'],
+      kunci:['Masalah monolitik tua: (1) Sharing dependencies: banyak modul berbagi database yang sama — perubahan schema mempengaruhi semua, (2) Flow dependencies: data mengalir melalui banyak layer yang tightly coupled, (3) Constrained dependencies: logika bisnis dari berbagai modul saling bergantung → sulit dipisah','Strangler Fig lebih aman dari Big Bang: secara bertahap "strangling" monolith dengan memindahkan fitur satu per satu ke microservice baru. Urutan: (1) Order Management (paling independent), (2) Tracking Service, (3) Kurir Management, (4) Billing, (5) Reporting. Monolith tetap jalan selama migrasi','Architectural Tradeoff Analysis: (1) Collect scenarios dari stakeholder, (2) Elicit quality requirements (performance, scalability, maintainability), (3) Describe candidate architectures, (4) Evaluate quality attributes per architecture, (5) Identify sensitivity points, (6) Critique dan pilih yang optimal','Microservices: (1) Order Service (terima order, validasi, assign kurir), (2) Tracking Service (update & query posisi paket), (3) Courier Service (manajemen kurir, availability, assignment), (4) Billing Service (hitung tarif, invoice, payment), (5) Notification Service (SMS/email ke pengirim+penerima), (6) Report Service (analytics)'] },
+    { num:'4', topic:'Review Komprehensif — Semua Materi', chip:'25 poin',
+      ctx:'Quiz akhir: kamu adalah software engineer yang baru bergabung di perusahaan. Supervisor memintamu menjelaskan pemahaman kamu tentang Software Engineering secara menyeluruh kepada intern baru.',
+      pts:['Jelaskan apa itu Software Engineering (definisi IEEE) dan mengapa ia berbeda dari sekadar "belajar coding". Sertakan penjelasan tentang 5 framework activities.','Bandingkan minimal 3 process model yang kamu ketahui. Untuk masing-masing: kapan digunakan, apa kelebihan, dan apa kelemahannya.','Jelaskan filosofi Agile dan bagaimana ia mengatasi keterbatasan model konvensional. Sertakan penjelasan tentang setidaknya 2 Agile framework (XP dan Scrum).','Jelaskan pentingnya requirements engineering dan UML dalam siklus pengembangan software. Berikan contoh konkret bagaimana keduanya saling melengkapi.'],
+      kunci:['IEEE def: systematic, disciplined, quantifiable approach. Berbeda dari coding: SE mencakup seluruh lifecycle (tidak hanya kode), fokus pada quality & maintainability, manajemen tim dan proses. 5 activities: Communication→Planning→Modeling→Construction→Deployment (dengan umbrella activities sepanjang proses)','Waterfall: cocok untuk requirements stabil, pros: milestone jelas, cons: tidak fleksibel, kode terlambat. Spiral: cocok untuk proyek besar berisiko, pros: manajemen risiko, cons: butuh expertise risk assessment. Agile/Scrum: cocok untuk requirements dinamis, pros: fleksibel+delivery cepat, cons: dokumentasi kurang','Agile manifesto 4 values. XP: user stories, pair programming, TDD, refactoring, CI. Scrum: sprint, backlog, daily standup, sprint review, retrospective. Agile "flattens" cost of change curve. Cocok ketika customer bisa aktif terlibat dan requirements tidak fixed','Requirements engineering menentukan APA yang dibangun (salah requirements = salah produk). UML membantu visualisasi dan komunikasi requirements. Contoh: requirements elicitation → use case diagram (siapa butuh apa) → class diagram (data model) → sequence diagram (alur detail) → baru coding'] },
+  ]
+},
+
+// ──── PAKET E: Simulasi UTS — Campuran ────
+{
+  name: 'Paket E ⭐ — Simulasi UTS Campuran',
+  pg: [
+    { tag:'t1', lbl:'Ch 1 · Software Definition', q:'Menurut Pressman, tiga komponen utama software adalah...', opts:['Hardware, Software, Firmware','Instructions, Data Structures, Documentation','Code, Database, User Interface','Program, Library, Framework'], ans:1, exp:'Definisi Pressman: software = (1) Instructions (program) yang dieksekusi, (2) Data structures yang memungkinkan manipulasi informasi, (3) Documentation yang mendeskripsikan operasi dan penggunaan. Ini adalah definisi paling fundamental yang harus dihapal.' },
+    { tag:'t2', lbl:'Ch 2 · Process Models', q:'Model proses yang paling tepat untuk proyek dengan karakteristik: "requirements sudah well-defined, tim sudah familiar dengan teknologi, dan proyek relatif kecil" adalah...', opts:['Spiral Model','Agile/Scrum','Waterfall Model','Prototyping Model'], ans:2, exp:'Waterfall cocok ketika: requirements sudah well-defined dan stabil, tim familiar dengan teknologi (tidak banyak unknowns), proyek relatif kecil. Masalah Waterfall baru muncul ketika requirements berubah atau tidak jelas.' },
+    { tag:'t3', lbl:'Ch 3 · Agile', q:'Manakah yang BENAR tentang Agile Manifesto?', opts:['Agile menolak semua proses dan tools','Agile menolak dokumentasi sepenuhnya','Agile menghargai kedua sisi, namun lebih mengutamakan: individuals, working software, customer collaboration, dan responding to change','Agile hanya untuk proyek software berukuran kecil'], ans:2, exp:'Agile Manifesto: "we value the items on the LEFT more" — tapi tidak menolak items on the right. Processes, documentation, contracts, dan plans tetap ada nilainya. Agile hanya mengatakan prioritasnya berbeda.' },
+    { tag:'t4', lbl:'Ch 4 · Requirements', q:'Proses "requirements elicitation" adalah...', opts:['Fase testing requirements setelah software selesai','Proses menemukan, mengumpulkan, dan memahami kebutuhan dari stakeholder','Cara formal mendokumentasikan requirements dalam bahasa pemrograman','Teknik untuk menghapus requirements yang tidak feasible'], ans:1, exp:'Requirements elicitation = menemukan, mengumpulkan, memahami kebutuhan stakeholder. Ini adalah seni sekaligus ilmu — pelanggan sering tidak tahu persis apa yang mereka butuhkan, memiliki konflik antar stakeholder, atau mengekspresikan kebutuhan dalam istilah bisnis yang ambigu.' },
+    { tag:'t5', lbl:'Ch 5 · UML', q:'Class Diagram UML menggambarkan...', opts:['Urutan pesan antar objek dalam waktu','Struktur statis sistem: class, atribut, method, dan relasi antar class','Alur kerja (workflow) dari suatu proses bisnis','State dari satu objek sepanjang hidupnya'], ans:1, exp:'Class diagram = structural/static diagram. Menggambarkan: (1) class apa yang ada, (2) atribut dan method tiap class, (3) relasi antar class (association, aggregation, composition, inheritance). "Static" karena menggambarkan struktur, bukan perilaku/aliran.' },
+    { tag:'t6', lbl:'Ch 6 · Architecture', q:'Software architecture yang baik harus mempertimbangkan "Spacing" yang berarti...', opts:['Ukuran file kode yang ideal','Separation of concerns tanpa hidden dependencies','Jarak antar server dalam deployment','Ukuran tim yang optimal'], ans:1, exp:'Spacing = Separation of Concerns: setiap komponen/modul punya satu tanggung jawab yang jelas, tanpa ketergantungan tersembunyi dengan modul lain. Prinsip ini memungkinkan setiap bagian dipahami dan dimodifikasi secara independen.' },
+    { tag:'t2', lbl:'Ch 2 · Spiral', q:'Model Spiral menggunakan "risk-driven" approach, yang berarti...', opts:['Tim harus menghindari semua risiko dengan tidak mengambil proyek berisiko','Setiap iterasi spiral dimulai dengan Risk Analysis — identifikasi, evaluasi, dan mitigasi risiko sebelum melanjutkan','Manajer proyek bertanggung jawab untuk semua risiko','Risiko hanya perlu dipertimbangkan di akhir proyek'], ans:1, exp:'Risk-driven dalam Spiral: setiap siklus/putaran spiral dimulai dengan Risk Analysis — mengidentifikasi risiko-risiko yang bisa menggagalkan proyek, mengevaluasinya, dan menggunakan prototyping atau analisis untuk memitigasinya SEBELUM lanjut ke engineering.' },
+    { tag:'t3', lbl:'Ch 3 · XP', q:'Praktik "refactoring" dalam XP dilakukan dengan tujuan...', opts:['Menambahkan fitur baru ke dalam kode lama','Memperbaiki internal structure kode secara iteratif TANPA mengubah external behavior, untuk meningkatkan kualitas dan keterbacaan','Menulis ulang seluruh sistem dari awal saat ada bug besar','Mengoptimasi performa kode untuk kecepatan eksekusi'], ans:1, exp:'Refactoring = iterative refinement of internal program design. Kunci: DOES NOT alter external behavior (sistem masih berfungsi sama) tapi IMPROVES internal structure. Tujuan: minimize bug chances, improve readability, easier to maintain. Berbeda dari rewriting.' },
+    { tag:'t4', lbl:'Ch 4 · Use Case', q:'Dalam use case diagram, garis yang menghubungkan actor dengan use case menunjukkan...', opts:['Bahwa actor memiliki (owns) use case tersebut','Bahwa actor berpartisipasi dalam atau berinteraksi dengan use case tersebut','Bahwa actor harus hadir secara fisik untuk use case berjalan','Bahwa actor bertanggung jawab atas implementasi use case'], ans:1, exp:'Garis antara actor dan use case = association/participation. Artinya: actor BERINTERAKSI dengan use case tersebut — bisa sebagai pemrakarsa (initiator/primary actor) atau sebagai pihak yang terlibat (secondary actor). Bukan berarti kepemilikan atau tanggung jawab implementasi.' },
+    { tag:'t5', lbl:'Ch 5 · Sequence Diagram', q:'Dalam sequence diagram, "lifeline" adalah...', opts:['Durasi total sebuah interaction','Garis vertikal putus-putus yang memanjang ke bawah dari setiap objek, merepresentasikan keberadaan objek sepanjang interaksi','Panah horizontal yang menunjukkan pesan antar objek','Kotak sempit yang menunjukkan objek sedang aktif'], ans:1, exp:'Lifeline = garis vertikal putus-putus di bawah setiap objek dalam sequence diagram. Merepresentasikan "kehidupan" objek sepanjang interaksi. Activation bar (kotak sempit) berada di atas lifeline dan menunjukkan periode objek sedang aktif mengeksekusi operasi.' },
+    { tag:'t2', lbl:'Ch 2 · V-Model', q:'V-Model adalah variasi dari Waterfall yang menambahkan...', opts:['Iterasi dan feedback loops','Hubungan eksplisit antara setiap fase development dengan fase testing yang sesuai','Manajemen risiko di setiap fase','Continuous delivery ke production'], ans:1, exp:'V-Model = variation of waterfall yang menggambarkan hubungan quality assurance actions dengan development actions. Left side = development (going down). Right side = testing (going up). Setiap level di kiri punya testing yang berkorespondensi di kanan.' },
+    { tag:'t3', lbl:'Ch 3 · Scrum', q:'Dalam Scrum, Sprint Backlog berbeda dari Product Backlog dalam hal...', opts:['Sprint Backlog berisi semua requirements, Product Backlog hanya yang prioritas tinggi','Sprint Backlog = subset dari Product Backlog yang dipilih untuk satu sprint dan tidak berubah selama sprint berlangsung','Product Backlog lebih detail dari Sprint Backlog','Keduanya adalah hal yang sama dalam Scrum'], ans:1, exp:'Product Backlog = semua requirements, dikelola PO, bisa berubah kapan saja. Sprint Backlog = subset PB yang dipilih di Sprint Planning untuk sprint tertentu, dikelola Development Team. Sprint Backlog TIDAK BERUBAH selama sprint berlangsung — sprint harus stable.' },
+    { tag:'t4', lbl:'Ch 4 · Analysis Model', q:'Mengapa analysis model harus "provide value to all stakeholders"?', opts:['Karena semua stakeholder harus membayar untuk model tersebut','Karena analysis model adalah komunikasi antara customer dan developer — harus bisa dipahami dan memberikan manfaat bagi keduanya','Karena stakeholder adalah pemilik sistem','Karena model yang tidak berguna akan dihapus'], ans:1, exp:'Rules of thumb: analysis model harus provide value to ALL stakeholders (tidak hanya developer). Customer harus bisa membaca dan memvalidasi model. Developer harus bisa menggunakannya sebagai basis desain. Jika model hanya dipahami oleh satu pihak, ia gagal fungsinya sebagai alat komunikasi.' },
+    { tag:'t5', lbl:'Ch 5 · Class Relations', q:'Relasi "Inheritance" (generalization) dalam class diagram menggambarkan hubungan...', opts:['"has-a" relationship antara dua class','Dependensi teknikal antara dua komponen','"is-a" relationship: subclass mewarisi semua property dari superclass','Asosiasi bebas antara dua class'], ans:2, exp:'Inheritance = "is-a" relationship. Contoh: Dog IS-A Animal, BCA IS-A Bank, CreditPayment IS-A Payment. Subclass mewarisi semua atribut dan method dari superclass, dan bisa menambahkan atau meng-override. Digambarkan dengan panah/segitiga hollow (▷) mengarah ke superclass.' },
+    { tag:'t6', lbl:'Ch 6 · Architecture Quality', q:'Dalam Architectural Tradeoff Analysis, "sensitivity point" adalah...', opts:['Titik di mana sistem paling rentan terhadap serangan','Property dari arsitektur yang sangat mempengaruhi quality attribute tertentu — perubahan kecil bisa berdampak besar','Bagian dari sistem yang sering mengalami bug','Komponen yang paling sering digunakan'], ans:1, exp:'Sensitivity point = property arsitektur yang sangat berpengaruh terhadap satu atau lebih quality attributes. Jika kita mengubah sensitivity point, quality attribute tersebut akan berubah signifikan. Mengetahui sensitivity points membantu membuat keputusan arsitektur yang lebih informed.' },
+    { tag:'t2', lbl:'Ch 2 · Process', q:'Perbedaan antara "software process" dan "software engineering" adalah...', opts:['Keduanya adalah hal yang sama','Software process = framework untuk activities yang dibutuhkan membangun software; Software Engineering = process + technologies (technical methods & automated tools)','Software engineering adalah bagian dari software process','Software process hanya mencakup coding dan testing'], ans:1, exp:'Software process = framework untuk activities, actions, tasks untuk membangun high-quality software. Software engineering = software process + technologies yang populate the process (technical methods + automated tools). SE lebih luas — mencakup process DAN teknologinya.' },
+    { tag:'t3', lbl:'Ch 3 · Agile Process', q:'Apa yang dimaksud "software increment" sebagai work product utama dalam Agile?', opts:['Versi software yang masih dalam development','Peningkatan performa dari versi sebelumnya','Operational software yang dapat didelivery dan memberikan nilai nyata kepada customer','Dokumentasi yang mengukur kemajuan proyek'], ans:2, exp:'Dalam Agile, "the only really important work product is an operational software increment that is delivered." Ini adalah software yang benar-benar BISA DIGUNAKAN (bukan prototype, bukan dokumentasi, bukan presentasi), yang memberikan nilai bisnis nyata kepada customer.' },
+    { tag:'t4', lbl:'Ch 4 · Requirements Validation', q:'Requirement yang "consistent" berarti...', opts:['Requirement ditulis dengan format yang sama','Tidak ada requirement yang saling bertentangan satu sama lain dalam seluruh dokumen requirements','Requirement sudah disetujui oleh semua stakeholder','Requirement bisa diimplementasikan dengan teknologi yang ada'], ans:1, exp:'Consistent = tidak ada requirement yang bertentangan (conflicting) dengan requirement lain dalam dokumen. Contoh inkonsistensi: Req-01 menyatakan "sistem harus respond dalam < 1 detik" tapi Req-15 menyatakan "sistem harus menyimpan log detail dari setiap request" yang mungkin memperlambat respons.' },
+    { tag:'t5', lbl:'Ch 5 · UML Modeling', q:'"Grammatical parse" dalam identifying analysis classes adalah teknik untuk...', opts:['Memeriksa grammar bahasa Inggris dalam dokumentasi','Menggarisbawahi noun/noun phrase dalam use case/scenario sebagai kandidat class, dan verb sebagai kandidat operation','Memvalidasi sintaks kode program','Memeriksa apakah use case sudah ditulis dengan benar'], ans:1, exp:'Grammatical parse (Abbott, 1983): baca use case/scenario → underline setiap NOUN/NOUN PHRASE (= kandidat class) → underline setiap VERB (= kandidat operation/method). Kemudian filter: mana yang benar-benar perlu diingat sistem dan punya operasi yang meaningful.' },
+    { tag:'t2', lbl:'Ch 2 · AODSD', q:'Aspect-Oriented Software Development (AOSD) adalah model yang...', opts:['Hanya digunakan untuk web development','Menyediakan proses dan metodologi untuk mendefinisikan, menspesifikasi, mendesain, dan mengkonstruksi "aspects" (concern yang cross-cut banyak bagian sistem)','Menggantikan semua model lain dalam industri','Hanya cocok untuk proyek akademis'], ans:1, exp:'AOSD: provides a process and methodological approach for defining, specifying, designing, and constructing aspects. "Aspect" = cross-cutting concern seperti logging, security, transaction management yang tersebar di seluruh sistem. Memungkinkan concern ini dimodularisasi secara bersih.' },
+  ],
+  essay: [
+    { num:'1', topic:'Studi Kasus Komprehensif — Process Model & Agile', chip:'25 poin',
+      ctx:'"MediLink" membangun platform telemedisin: pasien bisa konsultasi dokter via video call, memesan obat, dan melihat rekam medis. Regulasi Kemenkes ketat. Tim: 15 orang. Stakeholders: pasien, dokter, apoteker, dan Kemenkes. Requirements masih perlu digali lebih dalam, tapi ada beberapa constraint teknis dari regulasi yang sudah jelas.',
+      pts:['Rekomendasikan satu process model yang paling tepat dan jelaskan secara rinci bagaimana ia diterapkan untuk MediLink selama 12 bulan. Gambarkan atau deskripsikan timeline iterasi.','Jika tim MediLink memutuskan menggunakan Scrum, rancang lengkap: struktur tim, durasi sprint, cara mengelola 4 stakeholder berbeda dalam product backlog, dan bagaimana menangani regulasi Kemenkes yang ketat dalam sprint.','Lakukan requirements elicitation untuk MediLink: teknik yang digunakan per stakeholder, contoh 5 functional requirements, 3 non-functional requirements, dan 1 domain requirement dari regulasi Kemenkes.','Identifikasi setidaknya 4 risiko teknis dan 3 risiko bisnis dalam proyek MediLink. Untuk setiap risiko, berikan strategi mitigasinya.'],
+      kunci:['Hybrid: Spiral untuk compliance layer (regulasi Kemenkes sudah fixed → formal, iterative dengan risk assessment per iterasi). Incremental Agile untuk fitur-fitur inovasi. Timeline: Q1=requirements+compliance analysis+prototype, Q2=core features (auth, video call), Q3=fitur lanjutan (rekam medis, farmasi), Q4=security audit+UAT+launch','Scrum: PO = product manager (konsolidasi kebutuhan semua stakeholder). SM = senior developer. Tim = 13 developer. Sprint 2 minggu. Kelola 4 stakeholder: PO melakukan backlog refinement mingguan dengan perwakilan tiap stakeholder. Regulasi Kemenkes = epic tersendiri dengan story points besar, diprioritaskan tinggi','Elicitation: Pasien→app store review+survey+FGD. Dokter→interview mendalam workflow konsultasi+observasi. Apoteker→interview+process mapping. Kemenkes→review dokumen regulasi+formal meeting. Functional: video konsultasi, order obat, lihat rekam medis, notifikasi jadwal, e-prescription. Non-func: enkripsi end-to-end, max 5 detik connect, 99.5% uptime. Domain: data rekam medis hanya bisa diakses dengan persetujuan pasien (UU ITE + PMK)','Risiko teknis: (1) latency video call di daerah 3G → CDN+adaptive bitrate, (2) integrasi dengan sistem RS yang heterogen → API gateway+standard HL7, (3) keamanan data medis sensitif → penetration testing+encryption. Risiko bisnis: (1) regulasi berubah → team khusus regulatory monitoring, (2) dokter enggan → program onboarding+incentive, (3) kepercayaan pasien → kampanye edukasi'] },
+    { num:'2', topic:'UML — Studi Kasus Lengkap', chip:'25 poin',
+      ctx:'"RentKar" adalah platform car rental digital. Pelanggan bisa mencari mobil berdasarkan lokasi dan tanggal, melakukan booking, membayar, dan mendapatkan mobil. Pemilik Mobil bisa mendaftarkan kendaraan mereka. Admin mengelola approval kendaraan dan menangani dispute. Sistem terhubung dengan Payment Gateway dan Map API.',
+      pts:['Buat Use Case Diagram untuk RentKar. Identifikasi semua actor (primary dan secondary/external), use case utama, dan minimal 2 relasi <<include>> dan 1 <<extend>>.','Buat Class Diagram untuk 5 class utama: Pelanggan, Mobil, Booking, Pembayaran, dan PemilikMobil. Sertakan atribut penting dan method untuk masing-masing, plus relasi antar class dengan multiplicity.','Buat Sequence Diagram untuk skenario "Pelanggan melakukan booking mobil dan pembayaran berhasil". Identifikasi setidaknya 5 objek yang terlibat.','Identifikasi 3 analysis classes tambahan yang mungkin diperlukan sistem RentKar (selain 5 yang sudah ada). Untuk masing-masing, jelaskan manifestasinya dan mengapa ia perlu ada.'],
+      kunci:['Actors: Pelanggan (primary), PemilikMobil (primary), Admin (primary), PaymentGateway (external/secondary), MapAPI (external). Use Cases: Cari Mobil, Lihat Detail, Booking, Bayar, Terima Mobil, Daftar Kendaraan, Approve Kendaraan, Tangani Dispute. <<include>>: Booking include "Cek Ketersediaan", include "Pilih Asuransi". <<extend>>: Booking extend "Apply Voucher" (opsional)','Pelanggan: -id,-nama,-email,-ktp | +cariMobil(), +booking(). Mobil: -plat,-merek,-harga/hari,-status,-lokasi | +cekKetersediaan(), +updateStatus(). Booking: -tanggalMulai,-tanggalSelesai,-totalHarga,-status | +hitungTotal(), +batalkan(). Pembayaran: -amount,-metode,-status | +proses(), +refund(). PemilikMobil: -id,-nama,-rekening | +daftarMobil(), +lihatEarning()','Sequence: Pelanggan→WebApp: pilihMobil(id,tgl). WebApp→BookingController: createBooking(). BookingController→MobilService: checkAvailability(). [tersedia] BookingController→PricingService: hitungHarga(). BookingController→DB: simpanBooking(). Pelanggan→WebApp: konfirmasiPembayaran(metode). WebApp→PaymentGateway: charge(amount). [sukses] PaymentGateway→WebApp: confirmPayment(). DB: updateStatusBooking("paid")','3 class tambahan: (1) Review: occurrence (event setelah rental selesai), butuh karena driver rating penting untuk kepercayaan platform. (2) Voucher: thing, butuh untuk sistem promo dan loyalty. (3) InsurancePackage: thing, butuh karena car rental harus ada proteksi — atribut: tipe, harga, coverage'] },
+    { num:'3', topic:'Software Engineering — Konsep Terintegrasi', chip:'25 poin',
+      ctx:'Dosen memintamu menjelaskan konsep Software Engineering secara menyeluruh dengan menggunakan satu proyek nyata sebagai contoh. Kamu memilih proyek "SiKampus" — sistem informasi akademik universitas yang mencakup KRS, nilai, absensi, dan keuangan.',
+      pts:['Jelaskan bagaimana definisi IEEE tentang Software Engineering tercermin dalam pengembangan SiKampus. Apa artinya "systematic, disciplined, quantifiable" untuk proyek ini?','Jelaskan 5 framework activities untuk SiKampus. Berikan contoh konkret output/deliverable dari masing-masing activity.','Bagaimana requirements engineering (elicitation, analysis, validation) dilakukan untuk SiKampus? Berikan contoh 3 functional requirements yang sudah tervalidasi.','Buat analysis model sederhana untuk fitur "Input Nilai oleh Dosen" di SiKampus: (a) use case diagram, (b) sequence diagram untuk alur normal, (c) identifikasi 3 class utama yang terlibat.'],
+      kunci:['IEEE def untuk SiKampus: Systematic = ada proses terstruktur (tidak ad-hoc), mengikuti methodology. Disciplined = ada standar coding, review, testing yang dipatuhi. Quantifiable = ada metrics (test coverage, defect rate, performance benchmark). Tanpa ini, SiKampus akan chaos seperti sistem legacy yang susah di-maintain','5 activities SiKampus: (1) Communication → meeting dengan rektorat, dosen, mahasiswa; output: meeting notes, stakeholder list. (2) Planning → WBS, jadwal sprint, estimasi; output: project plan. (3) Modeling → use case, class diagram; output: analysis+design doc. (4) Construction → code+unit test; output: running software. (5) Deployment → UAT+training+go-live; output: sistem live','Elicitation: mahasiswa (survey+FGD), dosen (interview), admin (observasi workflow). Validated FRs: "Mahasiswa dapat mengisi KRS online selama periode yang ditetapkan oleh akademik" (verifiable: ada periode, ada aksi). "Dosen dapat menginput nilai maks 3 hari setelah UAS" (verifiable: ada deadline). "Admin dapat ekspor transkrip ke PDF dengan tanda tangan digital" (verifiable: format spesifik)','Use Case: Actor=Dosen, Actor2=Sistem Penilaian (secondary). UC: Buka Daftar Nilai, Input Nilai, Simpan Nilai, Konfirmasi Submit. Include: "Buka Daftar" include "Autentikasi". Sequence: Dosen→UI:pilihMataKuliah(), UI→NilaiController:getDaftarMahasiswa(), Controller→DB:fetch(), [list] Dosen→UI:inputNilai(mahasiswaId, nilai), Controller→NilaiService:validate(), NilaiService→DB:save(), return "sukses". Classes: Dosen(-id,-nama | +getNilai()), Mahasiswa(-nim,-nama), Nilai(-nilai,-mataKuliah,-dosen,-timestamp | +validate(), +save())'] },
+    { num:'4', topic:'Perbandingan & Analisis — Pilihan Model & Metodologi', chip:'25 poin',
+      ctx:'Kamu adalah konsultan IT yang diminta menganalisis tiga proyek berbeda dan merekomendasikan pendekatan terbaik untuk masing-masing: Proyek A: Software kontrol reaktor nuklir (requirements sangat jelas, safety-critical, regulasi ketat). Proyek B: Aplikasi social media startup (requirements tidak jelas, butuh iterasi cepat, tim 5 orang). Proyek C: ERP untuk perusahaan manufaktur 1000 karyawan (requirements sebagian jelas, kompleks, timeline 2 tahun).',
+      pts:['Untuk Proyek A, B, dan C masing-masing: rekomendasikan 1 process model + 1 Agile/conventional framework. Justifikasi dengan karakteristik proyeknya.','Jelaskan 5 perbedaan utama antara pendekatan Agile (Scrum) dan Waterfall dalam hal: requirements handling, customer involvement, delivery, documentation, dan risk management.','Jelaskan mengapa "software tidak pernah aus (wear out)" tapi masih membutuhkan maintenance yang berkelanjutan. Kaitkan dengan konsep software deterioration dan evolutionary model.','Refleksi: berdasarkan semua yang kamu pelajari tentang Software Engineering, apa 3 "golden rules" yang paling penting untuk memastikan proyek software berhasil? Jelaskan masing-masing dengan argumen yang kuat.'],
+      kunci:['Proyek A: V-Model (setiap req punya test yang berkorespondensi, regulatory compliance) + Formal Methods (mathematical specification). Proyek B: Scrum 1 minggu sprint (iterasi sangat cepat untuk validasi market) + XP (pair programming untuk tim kecil, TDD). Proyek C: Incremental Model (deliver core dulu, tambah fitur bertahap) + SAFe/Large-scale Scrum (banyak tim)','Perbedaan Agile vs Waterfall: Requirements→Agile evolving/via user stories vs Waterfall fixed upfront. Customer→Agile aktif setiap sprint vs Waterfall hanya di awal&akhir. Delivery→Agile setiap sprint vs Waterfall hanya di akhir. Documentation→Agile minimal/just-enough vs Waterfall comprehensive. Risk→Agile early detection via iteration vs Waterfall late detection','Software tidak wear out karena tidak ada komponen fisik yang degradasi. Tapi deteriorate karena: OS/hardware berubah, regulasi berubah, business needs berubah, bug ditemukan, security vulnerabilities. Evolutionary model (Spiral, Incremental) dirancang untuk accommodate perubahan ini — software terus-menerus di-evolve mengikuti perubahan lingkungan','Golden rules: (1) Understand requirements thoroughly sebelum build — biaya fix di requirements stage jauh lebih murah. (2) Iterate dan validate early — jangan tunggu sampai selesai untuk dapat feedback. (3) Maintain code quality sepanjang proyek — technical debt compound seperti financial debt'] },
+  ]
+}
+
+]; // end PAKETS
+
+// ── STATE ──
+let currentPaket = 0;
+let scores = Array(5).fill(null).map(() => ({correct:0, answered:0}));
+
+// ── NAVIGATION ──
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t => t.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.ntab').forEach(t => {
+    const txt = t.textContent.toLowerCase();
+    if ((id==='home' && txt.includes('home')) || (id==='latihan' && txt.includes('latihan')) ||
+        (id==='cheatsheet' && txt.includes('cheat')) || (id==='timer' && txt.includes('timer')))
+      t.classList.add('active');
+  });
+  window.scrollTo(0,0);
+}
+
+function goLatihan(idx) {
+  goPage('latihan');
+  switchPaket(idx);
+}
+
+function switchPaket(idx) {
+  currentPaket = idx;
+  document.querySelectorAll('.ptab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  const p = PAKETS[idx];
+  document.getElementById('pg-title').textContent = p.name + ' — Pilihan Ganda';
+  document.getElementById('essay-title').textContent = p.name + ' — Essay';
+  renderPG(idx);
+  renderEssay(idx);
+  updateScoreBar(idx);
+  window.scrollTo(0,0);
+}
+
+// ── RENDER PG ──
+function renderPG(pi) {
+  const p = PAKETS[pi];
+  const c = document.getElementById('pg-container');
+  c.innerHTML = p.pg.map((q,i) => `
+    <div class="pgc" id="pgc-${pi}-${i}">
+      <div class="pgc-head" onclick="togglePGC(${pi},${i})">
+        <div class="pgc-num">SOAL ${String(i+1).padStart(2,'0')}</div>
+        <div class="pgc-q">${q.q}</div>
+        <div class="pgc-arr">▼</div>
+      </div>
+      <div class="pgc-body">
+        <span class="pg-tag ${q.tag}">${q.lbl}</span>
+        <div class="opts" id="opts-${pi}-${i}">
+          ${q.opts.map((o,j)=>`<div class="opt" id="opt-${pi}-${i}-${j}" onclick="chooseOpt(${pi},${i},${j})"><div class="ol">${String.fromCharCode(65+j)}</div><span>${o}</span></div>`).join('')}
+        </div>
+        <div class="exp" id="exp-${pi}-${i}"></div>
+      </div>
+    </div>`).join('');
+}
+
+// ── RENDER ESSAY ──
+function renderEssay(pi) {
+  const p = PAKETS[pi];
+  const c = document.getElementById('essay-container');
+  c.innerHTML = p.essay.map(e => `
+    <div class="esc">
+      <div class="esc-head">
+        <div class="esc-num">${e.num}</div>
+        <div class="esc-meta">
+          <div class="esc-topic">${e.topic} <span class="chip">${e.chip}</span></div>
+          <div class="esc-q">${e.ctx}</div>
+        </div>
+      </div>
+      <div class="esc-ctx">
+        <div class="ctx-lbl">📌 Pertanyaan yang harus dijawab:</div>
+        ${e.topic}
+      </div>
+      <div class="esc-pts">
+        <div class="pts-lbl">Detail Pertanyaan</div>
+        ${e.pts.map((pt,i)=>`<div class="pt"><div class="pt-n">${i+1}.</div><div>${pt}</div></div>`).join('')}
+        <div class="kunci">
+          <div class="kunci-lbl">🗝 Kunci Jawaban — Poin yang Wajib Ada</div>
+          ${e.kunci.map(k=>`<div class="kp">${k}</div>`).join('')}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+// ── PG INTERACTION ──
+function togglePGC(pi, qi) {
+  document.getElementById(`pgc-${pi}-${qi}`).classList.toggle('open');
+}
+
+function chooseOpt(pi, qi, oi) {
+  const q = PAKETS[pi].pg[qi];
+  const opts = document.querySelectorAll(`#opts-${pi}-${qi} .opt`);
+  const wasAnswered = [...opts].some(o => o.classList.contains('ok') || o.classList.contains('ng'));
+  if (wasAnswered) return;
+  opts.forEach(o => o.classList.add('lk'));
+  const isCorrect = oi === q.ans;
+  opts[oi].classList.add(isCorrect ? 'ok' : 'ng');
+  if (!isCorrect) opts[q.ans].classList.add('ok');
+  const exp = document.getElementById(`exp-${pi}-${qi}`);
+  exp.className = `exp show ${isCorrect ? 'ok-exp' : 'ng-exp'}`;
+  exp.innerHTML = `<strong>${isCorrect ? '✅ Benar!' : '❌ Salah — Jawaban: '+String.fromCharCode(65+q.ans)}</strong>${q.exp}`;
+  if (!wasAnswered) {
+    scores[pi].answered++;
+    if (isCorrect) scores[pi].correct++;
+    updateScoreBar(pi);
+  }
+}
+
+function updateScoreBar(pi) {
+  document.getElementById('sc-correct').textContent = scores[pi].correct;
+  document.getElementById('sc-total').textContent = scores[pi].answered;
+}
+
+function resetCurrentPaket() {
+  scores[currentPaket] = {correct:0, answered:0};
+  renderPG(currentPaket);
+  updateScoreBar(currentPaket);
+}
+
+// ── TIMER ──
+let tSec=1200, tRun=false, tInt=null;
+function setT() {
+  resetT();
+  tSec = parseInt(document.getElementById('t-sel').value);
+  const sel = document.getElementById('t-sel');
+  document.getElementById('t-label').textContent = sel.options[sel.selectedIndex].text;
+  dispT();
+}
+function dispT() {
+  const m = String(Math.floor(tSec/60)).padStart(2,'0');
+  const s = String(tSec%60).padStart(2,'0');
+  const el = document.getElementById('t-disp');
+  el.textContent = m+':'+s;
+  el.style.color = tSec<=60 ? '#E05050' : 'var(--tr)';
+}
+function toggleT() {
+  if (!tRun) {
+    tRun=true;
+    document.getElementById('t-btn').textContent='⏸ Pause';
+    document.getElementById('t-sub').textContent='Timer berjalan...';
+    tInt = setInterval(()=>{
+      tSec--;
+      dispT();
+      if(tSec<=0){clearInterval(tInt);tRun=false;document.getElementById('t-btn').textContent='✓ Selesai';document.getElementById('t-sub').textContent='Waktu habis!';}
+    },1000);
+  } else {
+    clearInterval(tInt);tRun=false;
+    document.getElementById('t-btn').textContent='▶ Lanjut';
+    document.getElementById('t-sub').textContent='Pause.';
+  }
+}
+function resetT() {
+  clearInterval(tInt);tRun=false;
+  tSec = parseInt(document.getElementById('t-sel').value);
+  dispT();
+  document.getElementById('t-btn').textContent='▶ Start';
+  document.getElementById('t-sub').textContent='Tekan Start untuk mulai';
+}
+
+// ── INIT ──
+switchPaket(0);
+</script>
+</body>
+</html>
